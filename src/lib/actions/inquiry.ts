@@ -1,0 +1,87 @@
+"use server";
+
+import { createClient } from "@/lib/supabase";
+import { sendInquiryNotification } from "@/lib/email";
+import type { InquiryType } from "@/lib/types";
+
+export type InquiryFormState = {
+  success: boolean;
+  error?: string;
+};
+
+function optionalText(formData: FormData, key: string): string | null {
+  const raw = String(formData.get(key) ?? "").trim();
+  return raw || null;
+}
+
+export async function submitInquiry(
+  _prevState: InquiryFormState,
+  formData: FormData,
+): Promise<InquiryFormState> {
+  const name = String(formData.get("name") ?? "").trim();
+  const inquiryType = String(formData.get("inquiry_type") ?? "general") as InquiryType;
+
+  if (!name) {
+    return { success: false, error: "Please enter your name." };
+  }
+
+  const email = optionalText(formData, "email");
+  const phone = optionalText(formData, "phone");
+
+  if (!email && !phone) {
+    return {
+      success: false,
+      error: "Please provide an email or phone number so we can reach you.",
+    };
+  }
+
+  const guestCountRaw = formData.get("guest_count");
+  const guestCount = guestCountRaw ? Number(guestCountRaw) : null;
+
+  const eventLocation = optionalText(formData, "event_location");
+  const eventDate = optionalText(formData, "event_date");
+  const eventStartTime = optionalText(formData, "event_start_time");
+  const eventEndTime = optionalText(formData, "event_end_time");
+
+  const occasion = optionalText(formData, "occasion");
+  const rawMessage = optionalText(formData, "message");
+  const message = occasion
+    ? `Occasion: ${occasion}${rawMessage ? `\n\n${rawMessage}` : ""}`
+    : rawMessage;
+
+  const supabase = createClient();
+  const { error } = await supabase.from("inquiries").insert({
+    inquiry_type: inquiryType,
+    name,
+    email,
+    phone,
+    event_location: eventLocation,
+    event_date: eventDate,
+    event_start_time: eventStartTime,
+    event_end_time: eventEndTime,
+    guest_count: guestCount && !Number.isNaN(guestCount) ? guestCount : null,
+    message,
+  });
+
+  if (error) {
+    return {
+      success: false,
+      error: "Something went wrong submitting your inquiry. Please try emailing us directly.",
+    };
+  }
+
+  await sendInquiryNotification({
+    inquiryType,
+    name,
+    email,
+    phone,
+    eventLocation,
+    eventDate,
+    eventStartTime,
+    eventEndTime,
+    guestCount: guestCount && !Number.isNaN(guestCount) ? guestCount : null,
+    message,
+  });
+
+  return { success: true };
+}
