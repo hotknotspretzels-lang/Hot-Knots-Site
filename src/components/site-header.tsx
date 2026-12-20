@@ -20,6 +20,7 @@ const LINKS = [
   { href: "/our-story", label: "Our Story" },
   { href: "/menu", label: "Menu" },
   { href: "/find-the-trailer", label: "Find the Trailer" },
+  { href: "/catering", label: "Catering" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -58,7 +59,7 @@ export function SiteHeader() {
           <Button
             size="sm"
             nativeButton={false}
-            render={<Link href="/#book">Book us</Link>}
+            render={<Link href="/catering">Book us</Link>}
           />
         </div>
 
@@ -104,7 +105,7 @@ export function SiteHeader() {
                   <Button
                     className="mt-2 w-full"
                     nativeButton={false}
-                    render={<Link href="/#book">Book us</Link>}
+                    render={<Link href="/catering">Book us</Link>}
                   />
                 }
               />

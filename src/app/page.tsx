@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase";
 import type { MenuItem } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { InquiryForm } from "@/components/inquiry-form";
 
 export const dynamic = "force-dynamic";
 
@@ -43,8 +42,7 @@ export default async function Home() {
                 size="lg"
                 variant="outline"
                 nativeButton={false}
-                className="md:hidden"
-                render={<Link href="/#book">Book the Truck</Link>}
+                render={<Link href="/catering">Book Catering</Link>}
               />
             </div>
             <Image
@@ -61,12 +59,18 @@ export default async function Home() {
             id="book"
             className="scroll-mt-24 rounded-xl border bg-card p-6 shadow-sm"
           >
-            <h2 className="text-xl font-semibold">Book the Truck</h2>
-            <p className="mt-1 mb-4 text-sm text-muted-foreground">
-              Weddings, corporate events, block parties — tell us about yours
-              and we&apos;ll get back to you.
+            <h2 className="text-xl font-semibold">Pretzel Catering</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Drop-Off Office Boxes are $6 per person. The On-Site Food Trailer
+              is $8–$9 per person. See both options, minimums, and the inquiry
+              form on the catering page.
             </p>
-            <InquiryForm mode="catering" />
+            <div className="mt-5">
+              <Button
+                nativeButton={false}
+                render={<Link href="/catering">View catering options</Link>}
+              />
+            </div>
           </div>
         </div>
       </section>

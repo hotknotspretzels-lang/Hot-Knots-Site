@@ -10,13 +10,8 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/inquire",
-        destination: "/#book",
+        destination: "/catering",
         permanent: true,
-      },
-      {
-        source: "/catering",
-        destination: "/#book",
-        permanent: false,
       },
     ];
   },

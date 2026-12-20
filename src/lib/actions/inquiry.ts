@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase";
 import { sendInquiryNotification } from "@/lib/email";
+import { cateringOptionLabel } from "@/lib/catering";
 import type { InquiryType } from "@/lib/types";
 
 export type InquiryFormState = {
@@ -44,10 +45,16 @@ export async function submitInquiry(
   const eventEndTime = optionalText(formData, "event_end_time");
 
   const occasion = optionalText(formData, "occasion");
+  const cateringOption = optionalText(formData, "catering_option");
+  const quesoWarmer = optionalText(formData, "queso_warmer");
   const rawMessage = optionalText(formData, "message");
-  const message = occasion
-    ? `Occasion: ${occasion}${rawMessage ? `\n\n${rawMessage}` : ""}`
-    : rawMessage;
+  const optionLabel = cateringOptionLabel(cateringOption);
+  const detailLines = [
+    optionLabel ? `Catering option: ${optionLabel}` : null,
+    quesoWarmer === "yes" ? "Electric queso warmer: Yes ($25 add-on)" : null,
+    occasion ? `Occasion: ${occasion}` : null,
+  ].filter((line): line is string => Boolean(line));
+  const message = [...detailLines, rawMessage].filter(Boolean).join("\n\n") || null;
 
   const supabase = createClient();
   const { error } = await supabase.from("inquiries").insert({
