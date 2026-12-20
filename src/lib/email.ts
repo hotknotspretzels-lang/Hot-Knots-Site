@@ -17,6 +17,7 @@ export type InquiryNotification = {
   eventStartTime: string | null;
   eventEndTime: string | null;
   guestCount: number | null;
+  flavorSplit: string | null;
   message: string | null;
 };
 
@@ -42,6 +43,7 @@ export async function sendInquiryNotification(inquiry: InquiryNotification) {
     inquiry.eventDate ? `Event date: ${inquiry.eventDate}` : null,
     timeRange ? `Time: ${timeRange}` : null,
     inquiry.guestCount ? `Guest count: ${inquiry.guestCount}` : null,
+    inquiry.flavorSplit ? `Flavor split: ${inquiry.flavorSplit}` : null,
     inquiry.message ? `\nMessage:\n${inquiry.message}` : null,
   ].filter((line): line is string => Boolean(line));
 

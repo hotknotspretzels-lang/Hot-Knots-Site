@@ -15,6 +15,51 @@ export const CATERING_OPTIONS = [
 
 export type CateringOptionValue = (typeof CATERING_OPTIONS)[number]["value"];
 
+export const FLAVOR_SPLITS = [
+  {
+    value: "50-50",
+    label: "50/50 Mix",
+    hint: "Half Salted, half Cinnamon Sugar",
+    badge: "Most popular",
+    summary: "50/50 Mix",
+  },
+  {
+    value: "mostly-salted",
+    label: "Mostly Salted (70/30)",
+    hint: "70% Salted, 30% Cinnamon Sugar",
+    badge: null,
+    summary: "Mostly Salted (70/30)",
+  },
+  {
+    value: "all-salted",
+    label: "All Salted",
+    hint: "With white queso",
+    badge: null,
+    summary: "All Salted (with white queso)",
+  },
+  {
+    value: "all-cinnamon",
+    label: "All Cinnamon Sugar",
+    hint: "With cream cheese icing",
+    badge: null,
+    summary: "All Cinnamon Sugar (with cream cheese icing)",
+  },
+] as const;
+
+export const DEFAULT_FLAVOR_SPLIT = "50-50";
+
+export type FlavorSplitValue = (typeof FLAVOR_SPLITS)[number]["value"];
+
+export function isFlavorSplitValue(
+  value: string | null | undefined,
+): value is FlavorSplitValue {
+  return FLAVOR_SPLITS.some((split) => split.value === value);
+}
+
+export function flavorSplitSummary(value: string | null): string | null {
+  return FLAVOR_SPLITS.find((split) => split.value === value)?.summary ?? null;
+}
+
 export const DROP_OFF = {
   pricePerPerson: 6,
   minimumGuests: 30,
