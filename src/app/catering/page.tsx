@@ -60,8 +60,8 @@ export default function CateringPage() {
             Crowd-Pleasing Pretzel Catering
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#212120]/80">
-            Skip the cold sandwich trays. Warm, hand-tied soft pretzels delivered
-            to your door or baked live from our trailer—starting at $6/person.
+            Skip the cold sandwich trays. Fresh, warm soft pretzels delivered to
+            your door or baked live from our trailer—starting at $6/person.
           </p>
           <p className="mt-4 font-heading text-2xl text-[#7e1e0e]">
             Hand Tied. Real Butter.
@@ -88,7 +88,7 @@ export default function CateringPage() {
           </div>
 
           <div className="grid md:grid-cols-2">
-            <article className="border-b border-[#212120]/15 py-8 md:border-r md:border-b-0 md:pr-10">
+            <article className="flex flex-col border-b border-[#212120]/15 py-8 md:border-r md:border-b-0 md:pr-10">
               <div className="h-1 w-16 bg-[#7e1e0e]" />
               <h3 className="mt-5 text-3xl font-bold">Drop-Off Boxes</h3>
               <p className="mt-4 font-heading text-4xl text-[#7e1e0e]">
@@ -127,15 +127,17 @@ export default function CateringPage() {
                   height={864}
                 />
               </div>
-              <CateringOptionLink
-                option="drop-off"
-                className={`${primaryButtonClass} mt-6`}
-              >
-                Select Drop-Off Boxes
-              </CateringOptionLink>
+              <div className="mt-6 md:mt-auto md:pt-6">
+                <CateringOptionLink
+                  option="drop-off"
+                  className={primaryButtonClass}
+                >
+                  Select Drop-Off Boxes
+                </CateringOptionLink>
+              </div>
             </article>
 
-            <article className="py-8 md:pl-10">
+            <article className="flex flex-col py-8 md:pl-10">
               <div className="h-1 w-16 bg-[#212120]" />
               <h3 className="mt-5 text-3xl font-bold">On-Site Food Trailer</h3>
               <p className="mt-4 font-heading text-4xl text-[#7e1e0e]">
@@ -172,15 +174,17 @@ export default function CateringPage() {
                   label="Lowe Mill, Huntsville"
                   width={1200}
                   height={1600}
-                  aspect="aspect-[3/4]"
+                  objectPosition="object-bottom"
                 />
               </div>
-              <CateringOptionLink
-                option="trailer"
-                className={`${primaryButtonClass} mt-6`}
-              >
-                Select Food Trailer
-              </CateringOptionLink>
+              <div className="mt-6 md:mt-auto md:pt-6">
+                <CateringOptionLink
+                  option="trailer"
+                  className={primaryButtonClass}
+                >
+                  Select Food Trailer
+                </CateringOptionLink>
+              </div>
             </article>
           </div>
         </div>
@@ -304,6 +308,7 @@ function FoodPlate({
   width,
   height,
   aspect = "aspect-[4/3]",
+  objectPosition = "object-center",
 }: {
   src: string;
   alt: string;
@@ -311,6 +316,7 @@ function FoodPlate({
   width: number;
   height: number;
   aspect?: string;
+  objectPosition?: string;
 }) {
   return (
     <figure>
@@ -320,7 +326,7 @@ function FoodPlate({
         width={width}
         height={height}
         sizes="(min-width: 768px) 40vw, 100vw"
-        className={`${aspect} w-full object-cover`}
+        className={`${aspect} w-full object-cover ${objectPosition}`}
       />
       <figcaption className="mt-2 border-t border-[#212120]/15 pt-2 text-[0.7rem] tracking-[0.08em] text-[#212120]/80 uppercase">
         {label}
