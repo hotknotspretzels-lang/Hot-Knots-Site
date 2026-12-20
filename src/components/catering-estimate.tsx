@@ -137,8 +137,7 @@ export function CateringEstimate() {
               {trailer.usedMinimum
                 ? `${formatUsd(TRAILER.minimumTotal)} minimum applied`
                 : `${guestCount} guests × ${formatUsd(TRAILER.pricePerPersonLow)}–${formatUsd(TRAILER.pricePerPersonHigh)}`}
-              . Up to 2 hours of service within ~20 miles of Huntsville / Madison
-              County.
+              . Up to 2 hours of service in the Huntsville area.
             </p>
           </>
         )}

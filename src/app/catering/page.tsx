@@ -24,17 +24,17 @@ const FAQS = [
   {
     question: "How far do you travel?",
     answer:
-      "The On-Site Food Trailer offers up to 2 hours of service within about 20 miles of Huntsville / Madison County. Drop-Off Office Boxes include optional $25 local delivery. If your event is farther out, tell us the location in your inquiry and we will confirm whether we can cover it.",
+      "The On-Site Food Trailer offers up to 2 hours of service in the Huntsville area. Drop-Off Office Boxes include optional $25 delivery. If your event is farther out, tell us the location in your inquiry and we will confirm whether we can cover it.",
   },
   {
     question: "What comes with Drop-Off Office Boxes?",
     answer:
-      "Warm Salted and Cinnamon Sugar soft pretzel knots, served with bulk hot white queso and house cream cheese icing. Local delivery is $25, and an electric queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
+      "Warm Salted and Cinnamon Sugar pretzel knots with hot white queso and cream cheese icing. Delivery is $25, and a queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
   },
   {
     question: "How is the food trailer different from drop-off?",
     answer:
-      "Drop-Off Office Boxes are the two catering knot flavors with queso and cream cheese icing. The On-Site Food Trailer is a separate offering: the full extra large soft pretzel menu, cooked fresh hot-out-of-the-oven at your event.",
+      "Drop-Off Office Boxes are the two catering knot flavors with queso and cream cheese icing. The On-Site Food Trailer is a separate offering: the full menu of extra large soft pretzels, baked fresh on-site.",
   },
   {
     question: "What are the minimums?",
@@ -92,16 +92,27 @@ export default function CateringPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FlavorCard
-            src="/images/cinnamon-sugar-catering-knots-hero-4x3.jpg"
-            alt="Cinnamon Sugar soft pretzel knots dusted with sugar on dark slate"
-            label="Cinnamon Sugar"
-          />
+        <div className="grid gap-4 md:grid-cols-3">
           <FlavorCard
             src="/images/salted-catering-knots-hero-4x3.jpg"
             alt="Salted soft pretzel knots with coarse salt on dark slate"
-            label="Salted"
+            label="Salted Knots"
+            width={1600}
+            height={1200}
+          />
+          <FlavorCard
+            src="/images/cinnamon-sugar-catering-knots-hero-4x3.jpg"
+            alt="Cinnamon Sugar soft pretzel knots dusted with sugar on dark slate"
+            label="Cinnamon Sugar Knots"
+            width={1600}
+            height={1200}
+          />
+          <FlavorCard
+            src="/images/catering-dips-queso-and-icing-4x3.jpg"
+            alt="Catering tubs of hot white queso on the left and cream cheese icing on the right, on dark slate"
+            label="Hot White Queso & Cream Cheese Icing"
+            width={1152}
+            height={864}
           />
         </div>
       </section>
@@ -125,13 +136,12 @@ export default function CateringPage() {
             </p>
             <p className="mt-1 text-[#e7af4e]">30-person minimum ($180)</p>
             <p className="mt-4 text-[#f6e2cd]/90">
-              Warm Salted & Cinnamon Sugar soft pretzel knots served with bulk
-              hot white queso & house cream cheese icing.
+              Warm Salted & Cinnamon Sugar pretzel knots with hot white queso
+              and cream cheese icing.
             </p>
             <ul className="mt-4 flex flex-col gap-2 text-sm text-[#f6e2cd]/85">
-              <li>$25 local delivery</li>
-              <li>Optional $25 electric queso warmer add-on</li>
-              <li>Great for offices, teacher appreciation, meetings & parties</li>
+              <li>$25 delivery · Optional $25 queso warmer</li>
+              <li>Offices, schools, meetings & parties</li>
             </ul>
           </article>
 
@@ -144,17 +154,11 @@ export default function CateringPage() {
             </p>
             <p className="mt-1 text-[#e7af4e]">$300 minimum</p>
             <p className="mt-4 text-[#f6e2cd]/90">
-              Full extra large soft pretzel menu cooked fresh hot-out-of-the-oven
-              on-site.
+              Full menu of extra large soft pretzels baked fresh on-site.
             </p>
             <ul className="mt-4 flex flex-col gap-2 text-sm text-[#f6e2cd]/85">
-              <li>
-                Up to 2 hours of service within ~20 miles of Huntsville / Madison
-                County
-              </li>
-              <li>
-                Great for weddings, corporate events, block parties & festivals
-              </li>
+              <li>Up to 2 hours of service · Huntsville area</li>
+              <li>Weddings, corporate events & festivals</li>
             </ul>
           </article>
         </div>
@@ -260,22 +264,26 @@ function FlavorCard({
   src,
   alt,
   label,
+  width,
+  height,
 }: {
   src: string;
   alt: string;
   label: string;
+  width: number;
+  height: number;
 }) {
   return (
     <figure className="overflow-hidden rounded-2xl bg-[#212120] shadow-sm">
       <Image
         src={src}
         alt={alt}
-        width={1600}
-        height={1200}
-        sizes="(min-width: 640px) 50vw, 100vw"
+        width={width}
+        height={height}
+        sizes="(min-width: 768px) 33vw, 100vw"
         className="aspect-[4/3] w-full object-cover"
       />
-      <figcaption className="px-4 py-3 text-center font-heading text-lg font-semibold tracking-wide text-[#e7af4e] uppercase">
+      <figcaption className="px-4 py-3 text-center font-heading text-base font-semibold tracking-wide text-[#e7af4e] uppercase sm:text-lg">
         {label}
       </figcaption>
     </figure>
