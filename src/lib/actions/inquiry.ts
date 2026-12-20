@@ -2,7 +2,12 @@
 
 import { createClient } from "@/lib/supabase";
 import { sendInquiryNotification } from "@/lib/email";
-import { cateringOptionLabel } from "@/lib/catering";
+import {
+  DEFAULT_FLAVOR_SPLIT,
+  cateringOptionLabel,
+  flavorSplitSummary,
+  isFlavorSplitValue,
+} from "@/lib/catering";
 import type { InquiryType } from "@/lib/types";
 
 export type InquiryFormState = {
@@ -47,10 +52,19 @@ export async function submitInquiry(
   const occasion = optionalText(formData, "occasion");
   const cateringOption = optionalText(formData, "catering_option");
   const quesoWarmer = optionalText(formData, "queso_warmer");
+  const flavorSplitRaw = optionalText(formData, "flavor_split");
+  const flavorSplit =
+    cateringOption === "drop-off"
+      ? isFlavorSplitValue(flavorSplitRaw)
+        ? flavorSplitRaw
+        : DEFAULT_FLAVOR_SPLIT
+      : null;
+  const flavorSplitText = flavorSplitSummary(flavorSplit);
   const rawMessage = optionalText(formData, "message");
   const optionLabel = cateringOptionLabel(cateringOption);
   const detailLines = [
     optionLabel ? `Catering option: ${optionLabel}` : null,
+    flavorSplitText ? `Flavor split: ${flavorSplitText}` : null,
     quesoWarmer === "yes" ? "Electric queso warmer: Yes ($25 add-on)" : null,
     occasion ? `Occasion: ${occasion}` : null,
   ].filter((line): line is string => Boolean(line));
@@ -87,6 +101,7 @@ export async function submitInquiry(
     eventStartTime,
     eventEndTime,
     guestCount: guestCount && !Number.isNaN(guestCount) ? guestCount : null,
+    flavorSplit: flavorSplitText,
     message,
   });
 

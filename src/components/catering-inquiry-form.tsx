@@ -1,7 +1,14 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { CATERING_OPTIONS, type CateringOptionValue } from "@/lib/catering";
+import {
+  CATERING_OPTIONS,
+  DEFAULT_FLAVOR_SPLIT,
+  isFlavorSplitValue,
+  type CateringOptionValue,
+  type FlavorSplitValue,
+} from "@/lib/catering";
+import { FlavorSplitPicker } from "@/components/flavor-split-picker";
 import {
   CATERING_PREFILL_EVENT,
   type CateringPrefill,
@@ -25,6 +32,8 @@ export function CateringInquiryForm() {
   const [guestCount, setGuestCount] = useState("");
   const [notes, setNotes] = useState("");
   const [quesoWarmer, setQuesoWarmer] = useState(false);
+  const [flavorSplit, setFlavorSplit] =
+    useState<FlavorSplitValue>(DEFAULT_FLAVOR_SPLIT);
 
   useEffect(() => {
     function onPrefill(event: Event) {
@@ -41,6 +50,9 @@ export function CateringInquiryForm() {
       }
       if (typeof detail.quesoWarmer === "boolean") {
         setQuesoWarmer(detail.quesoWarmer);
+      }
+      if (isFlavorSplitValue(detail.flavorSplit)) {
+        setFlavorSplit(detail.flavorSplit);
       }
       if (detail.notes) {
         setNotes((current) => (current.trim() ? current : detail.notes ?? ""));
@@ -167,20 +179,28 @@ export function CateringInquiryForm() {
       </div>
 
       {option === "drop-off" ? (
-        <label className="flex items-start gap-2 border-y border-[#212120]/12 py-3 text-sm">
-          <input
-            type="checkbox"
-            name="queso_warmer"
-            value="yes"
-            checked={quesoWarmer}
-            onChange={(event) => setQuesoWarmer(event.target.checked)}
-            className="mt-0.5 size-4 accent-[#7e1e0e]"
+        <>
+          <FlavorSplitPicker
+            idPrefix="inquiry-flavor"
+            name="flavor_split"
+            value={flavorSplit}
+            onChange={setFlavorSplit}
           />
-          <span>
-            Add the optional electric queso warmer for $25. Leave this unchecked
-            if you do not need it.
-          </span>
-        </label>
+          <label className="flex items-start gap-2 border-y border-[#212120]/12 py-3 text-sm">
+            <input
+              type="checkbox"
+              name="queso_warmer"
+              value="yes"
+              checked={quesoWarmer}
+              onChange={(event) => setQuesoWarmer(event.target.checked)}
+              className="mt-0.5 size-4 accent-[#7e1e0e]"
+            />
+            <span>
+              Add the optional electric queso warmer for $25. Leave this unchecked
+              if you do not need it.
+            </span>
+          </label>
+        </>
       ) : null}
 
       <div className="flex flex-col gap-2">
@@ -191,7 +211,7 @@ export function CateringInquiryForm() {
           rows={5}
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
-          placeholder="Timing, flavor mix, delivery vs. pickup, or anything else we should know."
+          placeholder="Timing, delivery vs. pickup, or anything else we should know."
           className={fieldClass}
         />
       </div>

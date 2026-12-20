@@ -2,13 +2,17 @@
 
 import { useMemo, useState } from "react";
 import {
+  DEFAULT_FLAVOR_SPLIT,
   DROP_OFF,
   TRAILER,
   estimateDropOff,
   estimateTrailer,
+  flavorSplitSummary,
   formatUsd,
+  type FlavorSplitValue,
 } from "@/lib/catering";
 import { dispatchCateringPrefill } from "@/lib/catering-prefill";
+import { FlavorSplitPicker } from "@/components/flavor-split-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -20,6 +24,8 @@ export function CateringEstimate() {
   const [guestCount, setGuestCount] = useState(30);
   const [includeDelivery, setIncludeDelivery] = useState(true);
   const [includeWarmer, setIncludeWarmer] = useState(false);
+  const [flavorSplit, setFlavorSplit] =
+    useState<FlavorSplitValue>(DEFAULT_FLAVOR_SPLIT);
 
   const dropOff = useMemo(
     () =>
@@ -43,7 +49,8 @@ export function CateringEstimate() {
         includeWarmer ? "$25 queso warmer" : null,
       ].filter((item): item is string => Boolean(item));
       const addOnText = addOns.length > 0 ? ` + ${addOns.join(" + ")}` : "";
-      return `Working estimate: ${guestCount} guests, Drop-Off Boxes${addOnText} (${formatUsd(dropOff.total)})`;
+      const splitText = flavorSplitSummary(flavorSplit);
+      return `Working estimate: ${guestCount} guests, Drop-Off Boxes, ${splitText}${addOnText} (${formatUsd(dropOff.total)})`;
     }
 
     const total =
@@ -56,6 +63,7 @@ export function CateringEstimate() {
     guestCount,
     includeDelivery,
     includeWarmer,
+    flavorSplit,
     dropOff.freeDelivery,
     dropOff.total,
     trailer,
@@ -67,6 +75,7 @@ export function CateringEstimate() {
       guestCount,
       notes: estimateNote,
       quesoWarmer: track === "drop-off" ? includeWarmer : false,
+      flavorSplit: track === "drop-off" ? flavorSplit : undefined,
     });
     document.getElementById("inquire")?.scrollIntoView({ behavior: "smooth" });
   }
@@ -144,6 +153,17 @@ export function CateringEstimate() {
         )}
       </div>
 
+      {track === "drop-off" ? (
+        <div className="mt-6">
+          <FlavorSplitPicker
+            idPrefix="estimate-flavor"
+            name="estimate_flavor_split"
+            value={flavorSplit}
+            onChange={setFlavorSplit}
+          />
+        </div>
+      ) : null}
+
       <div className="mt-8 border-t border-[#212120]/15 pt-6">
         {track === "drop-off" ? (
           <>
@@ -163,6 +183,7 @@ export function CateringEstimate() {
                   : " + $25 delivery (free at $300+)"
                 : ""}
               {includeWarmer ? " + $25 queso warmer" : ""}
+              {` · ${flavorSplitSummary(flavorSplit)}`}
             </p>
           </>
         ) : (
