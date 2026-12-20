@@ -24,12 +24,12 @@ const FAQS = [
   {
     question: "How far do you travel?",
     answer:
-      "The On-Site Food Trailer offers up to 3 hours of service in the Huntsville area. Drop-Off Boxes include optional $25 delivery. If your event is farther out, tell us the location in your inquiry and we will confirm whether we can cover it.",
+      "The On-Site Food Trailer offers up to 3 hours of service in the Huntsville area. Drop-Off Boxes delivery is $25, and free on orders $300+. If your event is farther out, tell us the location in your inquiry and we will confirm whether we can cover it.",
   },
   {
     question: "What comes with Drop-Off Boxes?",
     answer:
-      "Warm Salted and Cinnamon Sugar pretzel knots with white queso dip and cream cheese icing. Delivery is $25, and a queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
+      "Warm Salted and Cinnamon Sugar pretzel knots with white queso dip and cream cheese icing. Delivery is $25, and free on orders $300+. A queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
   },
   {
     question: "How is the food trailer different from drop-off?",
@@ -104,7 +104,7 @@ export default function CateringPage() {
                 />
                 <Spec
                   label="Delivery"
-                  value="$25 delivery · Optional $25 queso warmer"
+                  value="$25 delivery (free on orders $300+) · Optional $25 queso warmer"
                 />
                 <Spec
                   label="Best for"

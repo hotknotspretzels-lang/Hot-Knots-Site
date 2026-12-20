@@ -35,7 +35,11 @@ export function CateringEstimate() {
   const estimateNote = useMemo(() => {
     if (track === "drop-off") {
       const addOns = [
-        includeDelivery ? "$25 delivery" : null,
+        includeDelivery
+          ? dropOff.freeDelivery
+            ? "free delivery ($300+)"
+            : "$25 delivery"
+          : null,
         includeWarmer ? "$25 queso warmer" : null,
       ].filter((item): item is string => Boolean(item));
       const addOnText = addOns.length > 0 ? ` + ${addOns.join(" + ")}` : "";
@@ -47,7 +51,15 @@ export function CateringEstimate() {
         ? formatUsd(trailer.low)
         : `${formatUsd(trailer.low)}–${formatUsd(trailer.high)}`;
     return `Working estimate: ${guestCount} guests, On-Site Food Trailer (${total})`;
-  }, [track, guestCount, includeDelivery, includeWarmer, dropOff.total, trailer]);
+  }, [
+    track,
+    guestCount,
+    includeDelivery,
+    includeWarmer,
+    dropOff.freeDelivery,
+    dropOff.total,
+    trailer,
+  ]);
 
   function requestEstimate() {
     dispatchCateringPrefill({
@@ -110,7 +122,9 @@ export function CateringEstimate() {
                 checked={includeDelivery}
                 onChange={(event) => setIncludeDelivery(event.target.checked)}
               />
-              $25 delivery
+              {dropOff.freeDelivery
+                ? "Free delivery ($300+ order)"
+                : "$25 delivery (free at $300+)"}
             </label>
             <label className="flex items-center gap-2 text-sm">
               <input
@@ -143,7 +157,11 @@ export function CateringEstimate() {
               {dropOff.usedMinimum
                 ? `${DROP_OFF.minimumGuests}-person minimum applied (${formatUsd(DROP_OFF.minimumTotal)} for the knots and dips)`
                 : `${guestCount} guests × ${formatUsd(DROP_OFF.pricePerPerson)}`}
-              {includeDelivery ? " + $25 delivery" : ""}
+              {includeDelivery
+                ? dropOff.freeDelivery
+                  ? " · Free delivery ($300+)"
+                  : " + $25 delivery (free at $300+)"
+                : ""}
               {includeWarmer ? " + $25 queso warmer" : ""}
             </p>
           </>

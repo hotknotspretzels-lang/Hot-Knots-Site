@@ -20,6 +20,7 @@ export const DROP_OFF = {
   minimumGuests: 30,
   minimumTotal: 180,
   deliveryFee: 25,
+  freeDeliveryMinimum: 300,
   warmerFee: 25,
 } as const;
 
@@ -40,13 +41,16 @@ export function estimateDropOff(options: {
 }) {
   const billedGuests = Math.max(options.guestCount, DROP_OFF.minimumGuests);
   const foodTotal = billedGuests * DROP_OFF.pricePerPerson;
-  const deliveryTotal = options.includeDelivery ? DROP_OFF.deliveryFee : 0;
+  const freeDelivery = foodTotal >= DROP_OFF.freeDeliveryMinimum;
+  const deliveryTotal =
+    options.includeDelivery && !freeDelivery ? DROP_OFF.deliveryFee : 0;
   const warmerTotal = options.includeWarmer ? DROP_OFF.warmerFee : 0;
 
   return {
     billedGuests,
     usedMinimum: options.guestCount < DROP_OFF.minimumGuests,
     foodTotal,
+    freeDelivery,
     deliveryTotal,
     warmerTotal,
     total: foodTotal + deliveryTotal + warmerTotal,
