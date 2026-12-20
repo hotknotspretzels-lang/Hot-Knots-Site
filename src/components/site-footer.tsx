@@ -52,6 +52,12 @@ export function SiteFooter() {
             adam@hotknotspretzels.com
           </a>
           <Link
+            href="/catering"
+            className="text-pretzel-crust-foreground/80 hover:text-pretzel-crust-foreground"
+          >
+            Catering
+          </Link>
+          <Link
             href="/menu"
             className="text-pretzel-crust-foreground/80 hover:text-pretzel-crust-foreground"
           >

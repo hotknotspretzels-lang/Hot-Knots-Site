@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase";
 import type { MenuItem } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { InquiryForm } from "@/components/inquiry-form";
 
 export const dynamic = "force-dynamic";
 
@@ -24,13 +23,13 @@ export default async function Home() {
       <section className="border-b bg-accent/30">
         <div className="mx-auto grid max-w-5xl items-start gap-10 px-4 py-16 md:grid-cols-2 md:py-20">
           <div className="flex flex-col items-start gap-6">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="text-4xl font-extrabold tracking-[-0.015em] sm:text-5xl">
               Hand Tied. Bold Flavor.
               <br />
               Made Fresh for You.
             </h1>
             <p className="max-w-xl text-lg text-muted-foreground">
-              Hot Knots brings hand-tied soft pretzels to festivals, markets,
+              Hot Knots brings Hand Tied soft pretzels to festivals, markets,
               breweries, and private events. Come find us, or book us for yours.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -43,8 +42,7 @@ export default async function Home() {
                 size="lg"
                 variant="outline"
                 nativeButton={false}
-                className="md:hidden"
-                render={<Link href="/#book">Book the Truck</Link>}
+                render={<Link href="/catering">Book Catering</Link>}
               />
             </div>
             <Image
@@ -54,19 +52,25 @@ export default async function Home() {
               height={2000}
               sizes="(min-width: 768px) 480px, 100vw"
               priority
-              className="aspect-[4/3] w-full rounded-xl border object-cover shadow-sm"
+              className="aspect-[4/3] w-full rounded-sm border object-cover"
             />
           </div>
           <div
             id="book"
-            className="scroll-mt-24 rounded-xl border bg-card p-6 shadow-sm"
+            className="scroll-mt-24 rounded-sm border bg-card p-6"
           >
-            <h2 className="text-xl font-semibold">Book the Truck</h2>
-            <p className="mt-1 mb-4 text-sm text-muted-foreground">
-              Weddings, corporate events, block parties — tell us about yours
-              and we&apos;ll get back to you.
+            <h2 className="text-xl font-semibold">Pretzel Catering</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Drop-Off Boxes are $6 per person. The On-Site Food Trailer
+              is $8–$9 per person. See both options, minimums, and the inquiry
+              form on the catering page.
             </p>
-            <InquiryForm mode="catering" />
+            <div className="mt-5">
+              <Button
+                nativeButton={false}
+                render={<Link href="/catering">View catering options</Link>}
+              />
+            </div>
           </div>
         </div>
       </section>
