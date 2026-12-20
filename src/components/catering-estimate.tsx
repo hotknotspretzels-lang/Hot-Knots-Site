@@ -109,7 +109,7 @@ export function CateringEstimate() {
               const next = Number(event.target.value);
               setGuestCount(Number.isFinite(next) && next > 0 ? next : 1);
             }}
-            className="rounded-sm border-[#212120]/20 bg-[#f6e2cd]/40"
+            className="rounded-[3px] border-[#212120]/25 bg-[#f6efe0]"
           />
         </div>
 
@@ -150,7 +150,7 @@ export function CateringEstimate() {
             <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-[#7e1e0e] uppercase">
               Estimated Drop-Off total
             </p>
-            <p className="mt-2 font-heading text-4xl text-[#212120]">
+            <p className="mt-2 font-heading text-4xl font-bold tracking-[-0.015em] text-[#212120]">
               {formatUsd(dropOff.total)}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[#212120]/70">
@@ -170,7 +170,7 @@ export function CateringEstimate() {
             <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-[#7e1e0e] uppercase">
               Estimated Trailer total
             </p>
-            <p className="mt-2 font-heading text-4xl text-[#212120]">
+            <p className="mt-2 font-heading text-4xl font-bold tracking-[-0.015em] text-[#212120]">
               {trailer.low === trailer.high
                 ? formatUsd(trailer.low)
                 : `${formatUsd(trailer.low)}–${formatUsd(trailer.high)}`}
@@ -186,7 +186,7 @@ export function CateringEstimate() {
         <button
           type="button"
           onClick={requestEstimate}
-          className="mt-6 inline-flex items-center justify-center rounded-sm bg-[#7e1e0e] px-5 py-2.5 text-sm font-semibold text-[#f6e2cd] hover:bg-[#a42713]"
+          className="mt-6 inline-flex items-center justify-center rounded-[3px] bg-[#7e1e0e] px-5 py-2.5 text-sm font-semibold text-[#f6efe0] hover:bg-[#a42713]"
         >
           Request This Estimate
         </button>
@@ -214,15 +214,15 @@ function TrackButton({
         "border-[#212120]/15 px-4 py-4 text-left transition-colors sm:px-5",
         "border-b last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0",
         selected
-          ? "bg-[#7e1e0e] text-[#f6e2cd]"
-          : "bg-transparent text-[#212120] hover:bg-[#f6e2cd]/70",
+          ? "bg-[#7e1e0e] text-[#f6efe0]"
+          : "bg-transparent text-[#212120] hover:bg-[#efe2cc]",
       )}
     >
-      <span className="block font-heading text-lg font-semibold">{title}</span>
+      <span className="block font-heading text-lg font-bold tracking-[-0.015em]">{title}</span>
       <span
         className={cn(
           "mt-1 block text-xs",
-          selected ? "text-[#f6e2cd]/80" : "text-[#212120]/65",
+          selected ? "text-[#f6efe0]/80" : "text-[#212120]/65",
         )}
       >
         {detail}

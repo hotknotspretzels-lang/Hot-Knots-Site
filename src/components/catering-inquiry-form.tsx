@@ -14,7 +14,7 @@ import { submitInquiry, type InquiryFormState } from "@/lib/actions/inquiry";
 
 const initialState: InquiryFormState = { success: false };
 const fieldClass =
-  "rounded-sm border-[#212120]/20 bg-[#f6e2cd]/35 focus-visible:border-[#7e1e0e] focus-visible:ring-[#7e1e0e]/20";
+  "rounded-[3px] border-[#212120]/25 bg-[#f6efe0] focus-visible:border-[#7e1e0e] focus-visible:ring-[#7e1e0e]/20";
 
 export function CateringInquiryForm() {
   const [state, formAction, isPending] = useActionState(
@@ -54,7 +54,7 @@ export function CateringInquiryForm() {
   if (state.success) {
     return (
       <div className="border-y border-[#212120]/15 py-8">
-        <p className="font-heading text-2xl text-[#212120]">Thanks for reaching out.</p>
+        <p className="font-heading text-2xl font-bold tracking-[-0.015em] text-[#212120]">Thanks for reaching out.</p>
         <p className="mt-2 max-w-lg leading-relaxed text-[#212120]/70">
           We got your catering inquiry and will get back to you soon. A 50%
           deposit locks your date once we confirm the details.
@@ -88,7 +88,7 @@ export function CateringInquiryForm() {
             onChange={(event) =>
               setOption(event.target.value as CateringOptionValue | "")
             }
-            className="h-8 w-full rounded-sm border border-[#212120]/20 bg-[#f6e2cd]/35 px-2.5 text-sm outline-none focus-visible:border-[#7e1e0e] focus-visible:ring-3 focus-visible:ring-[#7e1e0e]/20"
+            className="h-8 w-full rounded-[3px] border border-[#212120]/25 bg-[#f6efe0] px-2.5 text-sm outline-none focus-visible:border-[#7e1e0e] focus-visible:ring-3 focus-visible:ring-[#7e1e0e]/20"
           >
             <option value="" disabled>
               Choose an option
@@ -203,7 +203,7 @@ export function CateringInquiryForm() {
       <Button
         type="submit"
         disabled={isPending}
-        className="self-start rounded-sm bg-[#7e1e0e] px-4 text-[#f6e2cd] hover:bg-[#a42713]"
+        className="self-start rounded-[3px] bg-[#7e1e0e] px-4 text-[#f6efe0] hover:bg-[#a42713]"
       >
         {isPending ? "Sending…" : "Send catering inquiry"}
       </Button>

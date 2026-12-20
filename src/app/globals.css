@@ -65,7 +65,7 @@
   --border: color-mix(in oklch, #2a2320 15%, transparent);
   --input: color-mix(in oklch, #2a2320 15%, transparent);
   --ring: #c13b22;
-  --radius: 0.75rem;
+  --radius: 0.25rem;
 }
 
 @layer base {
@@ -82,5 +82,13 @@
   h2,
   h3 {
     @apply font-heading;
+    font-weight: 700;
+  }
+  h1 {
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    letter-spacing: -0.015em;
   }
 }
