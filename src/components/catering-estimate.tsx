@@ -52,7 +52,7 @@ export function CateringEstimate() {
       <div className="mt-6 grid border border-[#212120]/15 sm:grid-cols-2">
         <TrackButton
           selected={track === "drop-off"}
-          title="Drop-Off Office Boxes"
+          title="Drop-Off Boxes"
           detail={`${formatUsd(DROP_OFF.pricePerPerson)} / person · ${DROP_OFF.minimumGuests}-person minimum`}
           onClick={() => setTrack("drop-off")}
         />

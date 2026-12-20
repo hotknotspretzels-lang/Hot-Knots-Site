@@ -61,7 +61,7 @@ export default async function Home() {
           >
             <h2 className="text-xl font-semibold">Pretzel Catering</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Drop-Off Office Boxes are $6 per person. The On-Site Food Trailer
+              Drop-Off Boxes are $6 per person. The On-Site Food Trailer
               is $8–$9 per person. See both options, minimums, and the inquiry
               form on the catering page.
             </p>

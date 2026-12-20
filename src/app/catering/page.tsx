@@ -7,7 +7,7 @@ import { CateringOptionLink } from "@/components/catering-option-link";
 export const metadata = {
   title: "Catering | Hot Knots Pretzels",
   description:
-    "Book Hot Knots pretzel catering in Huntsville and Madison County. Drop-Off Office Boxes are $6 per person, and the On-Site Food Trailer is $8–$9 per person.",
+    "Book Hot Knots pretzel catering in Huntsville and Madison County. Drop-Off Boxes are $6 per person, and the On-Site Food Trailer is $8–$9 per person.",
 };
 
 const FAQS = [
@@ -24,22 +24,22 @@ const FAQS = [
   {
     question: "How far do you travel?",
     answer:
-      "The On-Site Food Trailer offers up to 3 hours of service in the Huntsville area. Drop-Off Office Boxes include optional $25 delivery. If your event is farther out, tell us the location in your inquiry and we will confirm whether we can cover it.",
+      "The On-Site Food Trailer offers up to 3 hours of service in the Huntsville area. Drop-Off Boxes include optional $25 delivery. If your event is farther out, tell us the location in your inquiry and we will confirm whether we can cover it.",
   },
   {
-    question: "What comes with Drop-Off Office Boxes?",
+    question: "What comes with Drop-Off Boxes?",
     answer:
       "Warm Salted and Cinnamon Sugar pretzel knots with white queso dip and cream cheese icing. Delivery is $25, and a queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
   },
   {
     question: "How is the food trailer different from drop-off?",
     answer:
-      "Drop-Off Office Boxes are the two catering knot flavors with white queso dip and cream cheese icing. The On-Site Food Trailer is a separate offering: the full menu of extra large soft pretzels, baked fresh on-site.",
+      "Drop-Off Boxes are the two catering knot flavors with white queso dip and cream cheese icing. The On-Site Food Trailer is a separate offering: the full menu of extra large soft pretzels, baked fresh on-site.",
   },
   {
     question: "What are the minimums?",
     answer:
-      "Drop-Off Office Boxes have a 30-person minimum ($180). The On-Site Food Trailer has a $300 minimum.",
+      "Drop-Off Boxes have a 30-person minimum ($180). The On-Site Food Trailer has a $300 minimum.",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function CateringPage() {
                 Pretzel Catering
               </h1>
               <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#212120]/75">
-                Two ways to feed a crowd: Drop-Off Office Boxes for the office,
+                Two ways to feed a crowd: Drop-Off Boxes for the office,
                 or the On-Site Food Trailer for a full event.
               </p>
             </div>
@@ -124,7 +124,7 @@ export default function CateringPage() {
           <div className="grid md:grid-cols-2">
             <article className="border-b border-[#212120]/15 py-8 md:border-r md:border-b-0 md:pr-10">
               <div className="h-1 w-16 bg-[#7e1e0e]" />
-              <h3 className="mt-5 text-3xl font-bold">Drop-Off Office Boxes</h3>
+              <h3 className="mt-5 text-3xl font-bold">Drop-Off Boxes</h3>
               <p className="mt-4 font-heading text-4xl text-[#7e1e0e]">
                 $6 <span className="text-2xl">/ person</span>
               </p>
@@ -193,7 +193,7 @@ export default function CateringPage() {
           <HowStep
             step="01"
             title="Choose your option & guest count"
-            body="Pick Drop-Off Office Boxes or the On-Site Food Trailer, then tell us how many people you are feeding."
+            body="Pick Drop-Off Boxes or the On-Site Food Trailer, then tell us how many people you are feeding."
           />
           <HowStep
             step="02"

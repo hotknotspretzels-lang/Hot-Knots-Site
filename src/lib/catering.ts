@@ -1,7 +1,7 @@
 export const CATERING_OPTIONS = [
   {
     value: "drop-off",
-    label: "Drop-Off Office Boxes",
+    label: "Drop-Off Boxes",
   },
   {
     value: "trailer",
