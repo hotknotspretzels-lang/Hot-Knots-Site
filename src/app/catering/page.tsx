@@ -92,25 +92,18 @@ export default function CateringPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           <FlavorCard
-            src="/images/salted-catering-knots-hero-4x3.jpg"
-            alt="Salted soft pretzel knots with coarse salt on dark slate"
-            label="Salted Knots"
-            width={1600}
-            height={1200}
+            src="/images/salted-knots-with-white-queso-4x3.jpg"
+            alt="Salted soft pretzel knots beside a catering tub of white queso dip on dark slate"
+            label="Salted Knots & White Queso Dip"
+            width={1152}
+            height={864}
           />
           <FlavorCard
-            src="/images/cinnamon-sugar-catering-knots-hero-4x3.jpg"
-            alt="Cinnamon Sugar soft pretzel knots dusted with sugar on dark slate"
-            label="Cinnamon Sugar Knots"
-            width={1600}
-            height={1200}
-          />
-          <FlavorCard
-            src="/images/catering-dips-queso-and-icing-4x3.jpg"
-            alt="Catering tubs of white queso dip on the left and cream cheese icing on the right, on dark slate"
-            label="White Queso Dip & Cream Cheese Icing"
+            src="/images/cinnamon-sugar-knots-with-icing-4x3.jpg"
+            alt="Cinnamon Sugar soft pretzel knots beside a catering tub of cream cheese icing on dark slate"
+            label="Cinnamon Sugar Knots & Cream Cheese Icing"
             width={1152}
             height={864}
           />
@@ -280,7 +273,7 @@ function FlavorCard({
         alt={alt}
         width={width}
         height={height}
-        sizes="(min-width: 768px) 33vw, 100vw"
+        sizes="(min-width: 768px) 50vw, 100vw"
         className="aspect-[4/3] w-full object-cover"
       />
       <figcaption className="px-4 py-3 text-center font-heading text-base font-semibold tracking-wide text-[#e7af4e] uppercase sm:text-lg">
