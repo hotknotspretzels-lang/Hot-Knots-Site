@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { CateringOptionValue } from "@/lib/catering";
+import { dispatchCateringPrefill } from "@/lib/catering-prefill";
 
 export function CateringOptionLink({
   option,
@@ -17,9 +18,7 @@ export function CateringOptionLink({
       href="#inquire"
       className={className}
       onClick={() => {
-        window.dispatchEvent(
-          new CustomEvent("hotknots-catering-option", { detail: option }),
-        );
+        dispatchCateringPrefill({ option });
       }}
     >
       {children}

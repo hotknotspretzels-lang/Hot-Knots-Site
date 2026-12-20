@@ -43,80 +43,46 @@ const FAQS = [
   },
 ];
 
+const primaryButtonClass =
+  "inline-flex items-center justify-center rounded-sm bg-[#7e1e0e] px-5 py-2.5 text-sm font-semibold text-[#f6e2cd] hover:bg-[#a42713]";
+const secondaryButtonClass =
+  "inline-flex items-center justify-center rounded-sm border border-[#212120] px-5 py-2.5 text-sm font-semibold text-[#212120] hover:bg-[#212120] hover:text-[#f6e2cd]";
+
 export default function CateringPage() {
   return (
     <div className="bg-[#f6e2cd] text-[#212120]">
       <section className="border-b border-[#212120]/15">
-        <div className="mx-auto max-w-5xl px-4 pt-12 pb-10 md:pt-16">
+        <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
           <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-[#7e1e0e] uppercase">
             Huntsville & Madison County
           </p>
-          <div className="mt-4 grid items-end gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-            <div>
-              <h1 className="max-w-xl text-5xl leading-[0.95] font-bold tracking-tight sm:text-6xl">
-                Pretzel Catering
-              </h1>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#212120]/75">
-                Two ways to feed a crowd: Drop-Off Boxes for the office,
-                or the On-Site Food Trailer for a full event.
-              </p>
-            </div>
-            <div className="md:text-right">
-              <p className="font-heading text-2xl text-[#7e1e0e]">
-                Hand Tied. Real Butter.
-              </p>
-              <p className="mt-1 text-sm tracking-wide text-[#212120]/65">
-                Hard Days Call For Soft Pretzels.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-4 md:justify-end">
-                <Link
-                  href="#inquire"
-                  className="border-b border-[#7e1e0e] pb-0.5 text-sm font-semibold text-[#7e1e0e] hover:text-[#a42713]"
-                >
-                  Request catering
-                </Link>
-                <Link
-                  href="#options"
-                  className="border-b border-[#212120]/30 pb-0.5 text-sm font-semibold text-[#212120] hover:border-[#212120]"
-                >
-                  See the menu
-                </Link>
-              </div>
-            </div>
+          <h1 className="mt-4 max-w-3xl text-5xl leading-[0.95] font-bold tracking-tight sm:text-6xl">
+            Crowd-Pleasing Pretzel Catering
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#212120]/80">
+            Skip the cold sandwich trays. Warm, hand-tied soft pretzels delivered
+            to your door or baked live from our trailer—starting at $6/person.
+          </p>
+          <p className="mt-4 font-heading text-2xl text-[#7e1e0e]">
+            Hand Tied. Real Butter.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="#inquire" className={primaryButtonClass}>
+              Request Catering
+            </Link>
+            <Link href="#options" className={secondaryButtonClass}>
+              See Options & Pricing
+            </Link>
           </div>
-          <Image
-            src="/images/salted-and-cinnamon-sugar-catering-spread-16x9.jpg"
-            alt="Cinnamon Sugar pretzel knots on the left and Salted pretzel knots on the right, arranged on dark slate"
-            width={1920}
-            height={1080}
-            sizes="(min-width: 1024px) 960px, 100vw"
-            preload
-            className="mt-10 aspect-[16/9] w-full object-cover"
-          />
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-12 md:py-16">
-        <div className="grid gap-10 md:grid-cols-2 md:gap-8">
-          <FoodPlate
-            src="/images/salted-knots-with-white-queso-4x3.jpg"
-            alt="Salted soft pretzel knots beside a catering tub of white queso dip on dark slate"
-            label="Salted Knots & White Queso Dip"
-          />
-          <FoodPlate
-            src="/images/cinnamon-sugar-knots-with-icing-4x3.jpg"
-            alt="Cinnamon Sugar soft pretzel knots beside a catering tub of cream cheese icing on dark slate"
-            label="Cinnamon Sugar Knots & Cream Cheese Icing"
-          />
-        </div>
-      </section>
-
-      <section id="options" className="scroll-mt-24 border-y border-[#212120]/15">
+      <section id="options" className="scroll-mt-24 border-b border-[#212120]/15">
         <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
           <div className="flex flex-col gap-3 border-b border-[#212120]/15 pb-6 md:flex-row md:items-end md:justify-between">
             <h2 className="text-3xl font-bold sm:text-4xl">The catering menu</h2>
             <p className="max-w-sm text-sm leading-relaxed text-[#212120]/70 md:text-right">
-              Drop-off boxes and the food trailer are separate menus. Choose one,
+              Drop-Off Boxes and the food trailer are separate menus. Choose one,
               or tell us if you are not sure yet.
             </p>
           </div>
@@ -145,11 +111,27 @@ export default function CateringPage() {
                   value="Offices, schools, meetings & parties"
                 />
               </dl>
+              <div className="mt-6 grid gap-5">
+                <FoodPlate
+                  src="/images/salted-knots-with-white-queso-4x3.jpg"
+                  alt="Salted soft pretzel knots beside a catering tub of white queso dip on dark slate"
+                  label="Salted Knots & White Queso Dip"
+                  width={1152}
+                  height={864}
+                />
+                <FoodPlate
+                  src="/images/cinnamon-sugar-knots-with-icing-4x3.jpg"
+                  alt="Cinnamon Sugar soft pretzel knots beside a catering tub of cream cheese icing on dark slate"
+                  label="Cinnamon Sugar Knots & Cream Cheese Icing"
+                  width={1152}
+                  height={864}
+                />
+              </div>
               <CateringOptionLink
                 option="drop-off"
-                className="mt-6 inline-block border-b border-[#7e1e0e] pb-0.5 text-sm font-semibold text-[#7e1e0e] hover:text-[#a42713]"
+                className={`${primaryButtonClass} mt-6`}
               >
-                Select Drop-Off
+                Select Drop-Off Boxes
               </CateringOptionLink>
             </article>
 
@@ -176,11 +158,28 @@ export default function CateringPage() {
                   value="Weddings, corporate events & festivals"
                 />
               </dl>
+              <div className="mt-6 grid gap-5">
+                <FoodPlate
+                  src="/images/hot-knots-trailer-event-landscape.jpg"
+                  alt="Hot Knots Pretzels trailer serving customers at an outdoor Huntsville event"
+                  label="On-site at a Huntsville event"
+                  width={1600}
+                  height={1200}
+                />
+                <FoodPlate
+                  src="/images/hot-knots-trailer-lowe-mill-portrait.jpg"
+                  alt="Hot Knots Pretzels trailer in front of the Lowe Mill smokestack in Huntsville"
+                  label="Lowe Mill, Huntsville"
+                  width={1200}
+                  height={1600}
+                  aspect="aspect-[3/4]"
+                />
+              </div>
               <CateringOptionLink
                 option="trailer"
-                className="mt-6 inline-block border-b border-[#7e1e0e] pb-0.5 text-sm font-semibold text-[#7e1e0e] hover:text-[#a42713]"
+                className={`${primaryButtonClass} mt-6`}
               >
-                Select Trailer
+                Select Food Trailer
               </CateringOptionLink>
             </article>
           </div>
@@ -215,7 +214,7 @@ export default function CateringPage() {
       </section>
 
       <section id="inquire" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-5xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="mx-auto grid max-w-5xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div>
             <h2 className="text-3xl font-bold">Request catering</h2>
             <p className="mt-3 max-w-xl leading-relaxed text-[#212120]/75">
@@ -237,7 +236,12 @@ export default function CateringPage() {
             <p className="text-[0.7rem] font-semibold tracking-[0.2em] text-[#7e1e0e] uppercase">
               Booking
             </p>
-            <p className="mt-3 font-heading text-2xl">50% deposit locks your date.</p>
+            <ul className="mt-4 divide-y divide-[#212120]/12 border-y border-[#212120]/12 text-sm leading-relaxed">
+              <li className="py-3">No payment needed to inquire</li>
+              <li className="py-3">We typically reply within 24 hours</li>
+              <li className="py-3">50% deposit locks your date once confirmed</li>
+              <li className="py-3">Self-contained trailer — no power hookup needed</li>
+            </ul>
             <div className="mt-6 flex flex-col gap-2 text-sm">
               <a
                 href="mailto:adam@hotknotspretzels.com"
@@ -297,22 +301,28 @@ function FoodPlate({
   src,
   alt,
   label,
+  width,
+  height,
+  aspect = "aspect-[4/3]",
 }: {
   src: string;
   alt: string;
   label: string;
+  width: number;
+  height: number;
+  aspect?: string;
 }) {
   return (
     <figure>
       <Image
         src={src}
         alt={alt}
-        width={1152}
-        height={864}
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className="aspect-[4/3] w-full object-cover"
+        width={width}
+        height={height}
+        sizes="(min-width: 768px) 40vw, 100vw"
+        className={`${aspect} w-full object-cover`}
       />
-      <figcaption className="mt-3 border-t border-[#212120]/15 pt-3 text-sm tracking-[0.08em] text-[#212120]/80 uppercase">
+      <figcaption className="mt-2 border-t border-[#212120]/15 pt-2 text-[0.7rem] tracking-[0.08em] text-[#212120]/80 uppercase">
         {label}
       </figcaption>
     </figure>

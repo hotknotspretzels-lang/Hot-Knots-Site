@@ -1,0 +1,16 @@
+import type { CateringOptionValue } from "@/lib/catering";
+
+export const CATERING_PREFILL_EVENT = "hotknots-catering-prefill";
+
+export type CateringPrefill = {
+  option?: CateringOptionValue;
+  guestCount?: number;
+  notes?: string;
+  quesoWarmer?: boolean;
+};
+
+export function dispatchCateringPrefill(detail: CateringPrefill) {
+  window.dispatchEvent(
+    new CustomEvent<CateringPrefill>(CATERING_PREFILL_EVENT, { detail }),
+  );
+}

@@ -2,6 +2,10 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { CATERING_OPTIONS, type CateringOptionValue } from "@/lib/catering";
+import {
+  CATERING_PREFILL_EVENT,
+  type CateringPrefill,
+} from "@/lib/catering-prefill";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,20 +22,33 @@ export function CateringInquiryForm() {
     initialState,
   );
   const [option, setOption] = useState<CateringOptionValue | "">("");
+  const [guestCount, setGuestCount] = useState("");
+  const [notes, setNotes] = useState("");
+  const [quesoWarmer, setQuesoWarmer] = useState(false);
 
   useEffect(() => {
-    function applyOption(value: string | null) {
-      if (value === "drop-off" || value === "trailer" || value === "unsure") {
-        setOption(value);
+    function onPrefill(event: Event) {
+      const detail = (event as CustomEvent<CateringPrefill>).detail;
+      if (
+        detail.option === "drop-off" ||
+        detail.option === "trailer" ||
+        detail.option === "unsure"
+      ) {
+        setOption(detail.option);
+      }
+      if (typeof detail.guestCount === "number" && detail.guestCount > 0) {
+        setGuestCount(String(detail.guestCount));
+      }
+      if (typeof detail.quesoWarmer === "boolean") {
+        setQuesoWarmer(detail.quesoWarmer);
+      }
+      if (detail.notes) {
+        setNotes((current) => (current.trim() ? current : detail.notes ?? ""));
       }
     }
 
-    function onSelect(event: Event) {
-      applyOption((event as CustomEvent<string>).detail);
-    }
-
-    window.addEventListener("hotknots-catering-option", onSelect);
-    return () => window.removeEventListener("hotknots-catering-option", onSelect);
+    window.addEventListener(CATERING_PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(CATERING_PREFILL_EVENT, onPrefill);
   }, []);
 
   if (state.success) {
@@ -131,6 +148,8 @@ export function CateringInquiryForm() {
             type="number"
             min={1}
             required
+            value={guestCount}
+            onChange={(event) => setGuestCount(event.target.value)}
             className={fieldClass}
           />
         </div>
@@ -153,6 +172,8 @@ export function CateringInquiryForm() {
             type="checkbox"
             name="queso_warmer"
             value="yes"
+            checked={quesoWarmer}
+            onChange={(event) => setQuesoWarmer(event.target.checked)}
             className="mt-0.5 size-4 accent-[#7e1e0e]"
           />
           <span>
@@ -168,6 +189,8 @@ export function CateringInquiryForm() {
           id="catering-notes"
           name="message"
           rows={5}
+          value={notes}
+          onChange={(event) => setNotes(event.target.value)}
           placeholder="Timing, flavor mix, delivery vs. pickup, or anything else we should know."
           className={fieldClass}
         />
