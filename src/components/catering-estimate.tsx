@@ -8,7 +8,6 @@ import {
   estimateTrailer,
   formatUsd,
 } from "@/lib/catering";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -33,24 +32,24 @@ export function CateringEstimate() {
   const trailer = useMemo(() => estimateTrailer(guestCount), [guestCount]);
 
   return (
-    <div className="rounded-2xl border border-[#7e1e0e]/20 bg-[#fffcf5] p-5 shadow-sm sm:p-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <div className="flex flex-col gap-3 border-b border-[#212120]/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-[#212120]">Estimate your total</h2>
-          <p className="mt-1 text-sm text-[#212120]/70">
+          <h2 className="text-3xl font-bold text-[#212120]">Estimate your total</h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#212120]/70">
             Pick a catering option and guest count to see a working estimate.
             Final pricing is confirmed when we reply.
           </p>
         </div>
         <a
           href="#inquire"
-          className="text-sm font-medium text-[#a42713] hover:underline"
+          className="inline-block self-start border-b border-[#7e1e0e] pb-0.5 text-sm font-semibold text-[#7e1e0e] hover:text-[#a42713]"
         >
           Jump to the inquiry form
         </a>
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div className="mt-6 grid border border-[#212120]/15 sm:grid-cols-2">
         <TrackButton
           selected={track === "drop-off"}
           title="Drop-Off Office Boxes"
@@ -65,7 +64,7 @@ export function CateringEstimate() {
         />
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,12rem)_1fr] sm:items-end">
+      <div className="mt-6 grid gap-5 sm:grid-cols-[minmax(0,12rem)_1fr] sm:items-end">
         <div className="flex flex-col gap-2">
           <Label htmlFor="estimate-guests">Estimated guest count</Label>
           <Input
@@ -78,62 +77,67 @@ export function CateringEstimate() {
               const next = Number(event.target.value);
               setGuestCount(Number.isFinite(next) && next > 0 ? next : 1);
             }}
+            className="rounded-sm border-[#212120]/20 bg-[#f6e2cd]/40"
           />
         </div>
 
         {track === "drop-off" ? (
-          <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:gap-8">
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
-                className="size-4 accent-[#a42713]"
+                className="size-4 accent-[#7e1e0e]"
                 checked={includeDelivery}
                 onChange={(event) => setIncludeDelivery(event.target.checked)}
               />
-              $25 local delivery
+              $25 delivery
             </label>
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
-                className="size-4 accent-[#a42713]"
+                className="size-4 accent-[#7e1e0e]"
                 checked={includeWarmer}
                 onChange={(event) => setIncludeWarmer(event.target.checked)}
               />
-              $25 electric queso warmer
+              $25 queso warmer
             </label>
           </div>
         ) : (
-          <p className="text-sm text-[#212120]/70">
+          <p className="text-sm leading-relaxed text-[#212120]/70">
             Trailer pricing is a per-person range. The {formatUsd(TRAILER.minimumTotal)}{" "}
             minimum applies when the guest count would otherwise come in lower.
           </p>
         )}
       </div>
 
-      <div className="mt-5 rounded-xl bg-[#212120] px-4 py-4 text-[#f6e2cd] sm:px-5">
+      <div className="mt-8 border-t border-[#212120]/15 pt-6">
         {track === "drop-off" ? (
           <>
-            <p className="text-sm text-[#e7af4e]">Estimated Drop-Off total</p>
-            <p className="mt-1 font-heading text-3xl font-bold">
+            <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-[#7e1e0e] uppercase">
+              Estimated Drop-Off total
+            </p>
+            <p className="mt-2 font-heading text-4xl text-[#212120]">
               {formatUsd(dropOff.total)}
             </p>
-            <p className="mt-2 text-sm text-[#f6e2cd]/80">
+            <p className="mt-2 text-sm leading-relaxed text-[#212120]/70">
               {dropOff.usedMinimum
                 ? `${DROP_OFF.minimumGuests}-person minimum applied (${formatUsd(DROP_OFF.minimumTotal)} for the knots and dips)`
                 : `${guestCount} guests × ${formatUsd(DROP_OFF.pricePerPerson)}`}
-              {includeDelivery ? " + $25 local delivery" : ""}
-              {includeWarmer ? " + $25 electric queso warmer" : ""}
+              {includeDelivery ? " + $25 delivery" : ""}
+              {includeWarmer ? " + $25 queso warmer" : ""}
             </p>
           </>
         ) : (
           <>
-            <p className="text-sm text-[#e7af4e]">Estimated Trailer total</p>
-            <p className="mt-1 font-heading text-3xl font-bold">
+            <p className="text-[0.7rem] font-semibold tracking-[0.18em] text-[#7e1e0e] uppercase">
+              Estimated Trailer total
+            </p>
+            <p className="mt-2 font-heading text-4xl text-[#212120]">
               {trailer.low === trailer.high
                 ? formatUsd(trailer.low)
                 : `${formatUsd(trailer.low)}–${formatUsd(trailer.high)}`}
             </p>
-            <p className="mt-2 text-sm text-[#f6e2cd]/80">
+            <p className="mt-2 text-sm leading-relaxed text-[#212120]/70">
               {trailer.usedMinimum
                 ? `${formatUsd(TRAILER.minimumTotal)} minimum applied`
                 : `${guestCount} guests × ${formatUsd(TRAILER.pricePerPersonLow)}–${formatUsd(TRAILER.pricePerPersonHigh)}`}
@@ -158,21 +162,26 @@ function TrackButton({
   onClick: () => void;
 }) {
   return (
-    <Button
+    <button
       type="button"
-      variant="outline"
       onClick={onClick}
       className={cn(
-        "h-auto flex-col items-start gap-1 whitespace-normal rounded-xl px-4 py-3 text-left",
+        "border-[#212120]/15 px-4 py-4 text-left transition-colors sm:px-5",
+        "border-b last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0",
         selected
-          ? "border-[#a42713] bg-[#a42713] text-[#f6e2cd] hover:bg-[#7e1e0e] hover:text-[#f6e2cd]"
-          : "border-[#7e1e0e]/20 bg-[#f6e2cd]/40 text-[#212120] hover:bg-[#f6e2cd]",
+          ? "bg-[#7e1e0e] text-[#f6e2cd]"
+          : "bg-transparent text-[#212120] hover:bg-[#f6e2cd]/70",
       )}
     >
-      <span className="font-heading text-base font-semibold">{title}</span>
-      <span className={cn("text-xs", selected ? "text-[#f6e2cd]/85" : "text-[#212120]/70")}>
+      <span className="block font-heading text-lg font-semibold">{title}</span>
+      <span
+        className={cn(
+          "mt-1 block text-xs",
+          selected ? "text-[#f6e2cd]/80" : "text-[#212120]/65",
+        )}
+      >
         {detail}
       </span>
-    </Button>
+    </button>
   );
 }

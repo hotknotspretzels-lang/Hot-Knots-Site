@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { CATERING_OPTIONS, type CateringOptionValue } from "@/lib/catering";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { submitInquiry, type InquiryFormState } from "@/lib/actions/inquiry";
 
 const initialState: InquiryFormState = { success: false };
+const fieldClass =
+  "rounded-sm border-[#212120]/20 bg-[#f6e2cd]/35 focus-visible:border-[#7e1e0e] focus-visible:ring-[#7e1e0e]/20";
 
 export function CateringInquiryForm() {
   const [state, formAction, isPending] = useActionState(
@@ -17,11 +19,26 @@ export function CateringInquiryForm() {
   );
   const [option, setOption] = useState<CateringOptionValue | "">("");
 
+  useEffect(() => {
+    function applyOption(value: string | null) {
+      if (value === "drop-off" || value === "trailer" || value === "unsure") {
+        setOption(value);
+      }
+    }
+
+    function onSelect(event: Event) {
+      applyOption((event as CustomEvent<string>).detail);
+    }
+
+    window.addEventListener("hotknots-catering-option", onSelect);
+    return () => window.removeEventListener("hotknots-catering-option", onSelect);
+  }, []);
+
   if (state.success) {
     return (
-      <div className="rounded-xl border border-[#7e1e0e]/20 bg-[#f6e2cd] p-6 text-center">
-        <p className="text-lg font-semibold text-[#212120]">Thanks for reaching out!</p>
-        <p className="mt-1 text-[#212120]/70">
+      <div className="border-y border-[#212120]/15 py-8">
+        <p className="font-heading text-2xl text-[#212120]">Thanks for reaching out.</p>
+        <p className="mt-2 max-w-lg leading-relaxed text-[#212120]/70">
           We got your catering inquiry and will get back to you soon. A 50%
           deposit locks your date once we confirm the details.
         </p>
@@ -30,13 +47,19 @@ export function CateringInquiryForm() {
   }
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <form action={formAction} className="flex flex-col gap-5">
       <input type="hidden" name="inquiry_type" value="catering" />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="catering-name">Name</Label>
-          <Input id="catering-name" name="name" required autoComplete="name" />
+          <Input
+            id="catering-name"
+            name="name"
+            required
+            autoComplete="name"
+            className={fieldClass}
+          />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="catering-option">Catering option</Label>
@@ -48,7 +71,7 @@ export function CateringInquiryForm() {
             onChange={(event) =>
               setOption(event.target.value as CateringOptionValue | "")
             }
-            className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-8 w-full rounded-sm border border-[#212120]/20 bg-[#f6e2cd]/35 px-2.5 text-sm outline-none focus-visible:border-[#7e1e0e] focus-visible:ring-3 focus-visible:ring-[#7e1e0e]/20"
           >
             <option value="" disabled>
               Choose an option
@@ -62,7 +85,7 @@ export function CateringInquiryForm() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="catering-email">Email</Label>
           <Input
@@ -70,6 +93,7 @@ export function CateringInquiryForm() {
             name="email"
             type="email"
             autoComplete="email"
+            className={fieldClass}
           />
         </div>
         <div className="flex flex-col gap-2">
@@ -79,6 +103,7 @@ export function CateringInquiryForm() {
             name="phone"
             type="tel"
             autoComplete="tel"
+            className={fieldClass}
           />
         </div>
       </div>
@@ -87,10 +112,16 @@ export function CateringInquiryForm() {
         Please provide at least an email or a phone number so we can reach you.
       </p>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="catering-date">Event date</Label>
-          <Input id="catering-date" name="event_date" type="date" required />
+          <Input
+            id="catering-date"
+            name="event_date"
+            type="date"
+            required
+            className={fieldClass}
+          />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="catering-guests">Estimated guest count</Label>
@@ -100,6 +131,7 @@ export function CateringInquiryForm() {
             type="number"
             min={1}
             required
+            className={fieldClass}
           />
         </div>
       </div>
@@ -111,16 +143,17 @@ export function CateringInquiryForm() {
           name="event_location"
           required
           placeholder="Venue name or address"
+          className={fieldClass}
         />
       </div>
 
       {option === "drop-off" ? (
-        <label className="flex items-start gap-2 rounded-lg border border-[#7e1e0e]/15 bg-[#f6e2cd]/50 px-3 py-3 text-sm">
+        <label className="flex items-start gap-2 border-y border-[#212120]/12 py-3 text-sm">
           <input
             type="checkbox"
             name="queso_warmer"
             value="yes"
-            className="mt-0.5 size-4 accent-[#a42713]"
+            className="mt-0.5 size-4 accent-[#7e1e0e]"
           />
           <span>
             Add the optional electric queso warmer for $25. Leave this unchecked
@@ -136,6 +169,7 @@ export function CateringInquiryForm() {
           name="message"
           rows={5}
           placeholder="Timing, flavor mix, delivery vs. pickup, or anything else we should know."
+          className={fieldClass}
         />
       </div>
 
@@ -146,7 +180,7 @@ export function CateringInquiryForm() {
       <Button
         type="submit"
         disabled={isPending}
-        className="self-start bg-[#a42713] text-[#f6e2cd] hover:bg-[#7e1e0e]"
+        className="self-start rounded-sm bg-[#7e1e0e] px-4 text-[#f6e2cd] hover:bg-[#a42713]"
       >
         {isPending ? "Sending…" : "Send catering inquiry"}
       </Button>

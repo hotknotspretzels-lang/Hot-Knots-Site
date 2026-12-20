@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CateringEstimate } from "@/components/catering-estimate";
 import { CateringInquiryForm } from "@/components/catering-inquiry-form";
-import { Button } from "@/components/ui/button";
+import { CateringOptionLink } from "@/components/catering-option-link";
 
 export const metadata = {
   title: "Catering | Hot Knots Pretzels",
@@ -46,37 +46,42 @@ const FAQS = [
 export default function CateringPage() {
   return (
     <div className="bg-[#f6e2cd] text-[#212120]">
-      <section className="bg-[#212120] text-[#f6e2cd]">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2 md:py-16">
-          <div className="flex flex-col items-start gap-5">
-            <p className="text-sm font-semibold tracking-[0.18em] text-[#e7af4e] uppercase">
-              Huntsville & Madison County
-            </p>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-              Pretzel Catering
-            </h1>
-            <p className="max-w-xl text-lg text-[#f6e2cd]/85">
-              Two easy ways to feed a crowd: Drop-Off Office Boxes for the
-              office, or the On-Site Food Trailer for a full event. Per-person
-              pricing and minimums are listed below.
-            </p>
-            <p className="font-heading text-xl text-[#e7af4e]">
-              Hand Tied. Real Butter.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                className="bg-[#e7af4e] text-[#212120] hover:bg-[#e7af4e]/85"
-                render={<Link href="#inquire">Request catering</Link>}
-              />
-              <Button
-                size="lg"
-                variant="outline"
-                nativeButton={false}
-                className="border-[#f6e2cd]/40 bg-transparent text-[#f6e2cd] hover:bg-[#f6e2cd]/10 hover:text-[#f6e2cd]"
-                render={<Link href="#options">See pricing</Link>}
-              />
+      <section className="border-b border-[#212120]/15">
+        <div className="mx-auto max-w-5xl px-4 pt-12 pb-10 md:pt-16">
+          <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-[#7e1e0e] uppercase">
+            Huntsville & Madison County
+          </p>
+          <div className="mt-4 grid items-end gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div>
+              <h1 className="max-w-xl text-5xl leading-[0.95] font-bold tracking-tight sm:text-6xl">
+                Pretzel Catering
+              </h1>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#212120]/75">
+                Two ways to feed a crowd: Drop-Off Office Boxes for the office,
+                or the On-Site Food Trailer for a full event.
+              </p>
+            </div>
+            <div className="md:text-right">
+              <p className="font-heading text-2xl text-[#7e1e0e]">
+                Hand Tied. Real Butter.
+              </p>
+              <p className="mt-1 text-sm tracking-wide text-[#212120]/65">
+                Hard Days Call For Soft Pretzels.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-4 md:justify-end">
+                <Link
+                  href="#inquire"
+                  className="border-b border-[#7e1e0e] pb-0.5 text-sm font-semibold text-[#7e1e0e] hover:text-[#a42713]"
+                >
+                  Request catering
+                </Link>
+                <Link
+                  href="#options"
+                  className="border-b border-[#212120]/30 pb-0.5 text-sm font-semibold text-[#212120] hover:border-[#212120]"
+                >
+                  See the menu
+                </Link>
+              </div>
             </div>
           </div>
           <Image
@@ -84,202 +89,244 @@ export default function CateringPage() {
             alt="Cinnamon Sugar pretzel knots on the left and Salted pretzel knots on the right, arranged on dark slate"
             width={1920}
             height={1080}
-            sizes="(min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 960px, 100vw"
             preload
-            className="aspect-video w-full rounded-2xl object-cover shadow-lg ring-1 ring-[#e7af4e]/30"
+            className="mt-10 aspect-[16/9] w-full object-cover"
           />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-4 md:grid-cols-2">
-          <FlavorCard
+      <section className="mx-auto max-w-5xl px-4 py-12 md:py-16">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-8">
+          <FoodPlate
             src="/images/salted-knots-with-white-queso-4x3.jpg"
             alt="Salted soft pretzel knots beside a catering tub of white queso dip on dark slate"
             label="Salted Knots & White Queso Dip"
-            width={1152}
-            height={864}
           />
-          <FlavorCard
+          <FoodPlate
             src="/images/cinnamon-sugar-knots-with-icing-4x3.jpg"
             alt="Cinnamon Sugar soft pretzel knots beside a catering tub of cream cheese icing on dark slate"
             label="Cinnamon Sugar Knots & Cream Cheese Icing"
-            width={1152}
-            height={864}
           />
         </div>
       </section>
 
-      <section id="options" className="scroll-mt-24 mx-auto max-w-6xl px-4 pb-12">
-        <div className="mb-6 max-w-2xl">
-          <h2 className="text-3xl font-bold">Two catering options</h2>
-          <p className="mt-2 text-[#212120]/75">
-            Drop-off boxes and the food trailer are separate menus. Choose the
-            one that fits your event, or tell us if you are not sure yet.
-          </p>
-        </div>
+      <section id="options" className="scroll-mt-24 border-y border-[#212120]/15">
+        <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
+          <div className="flex flex-col gap-3 border-b border-[#212120]/15 pb-6 md:flex-row md:items-end md:justify-between">
+            <h2 className="text-3xl font-bold sm:text-4xl">The catering menu</h2>
+            <p className="max-w-sm text-sm leading-relaxed text-[#212120]/70 md:text-right">
+              Drop-off boxes and the food trailer are separate menus. Choose one,
+              or tell us if you are not sure yet.
+            </p>
+          </div>
 
-        <div className="grid gap-5 lg:grid-cols-2">
-          <article className="flex flex-col rounded-2xl border-2 border-[#7e1e0e] bg-[#7e1e0e] p-6 text-[#f6e2cd] shadow-sm">
-            <p className="text-sm font-semibold tracking-wide text-[#e7af4e] uppercase">
-              Drop-Off Office Boxes
-            </p>
-            <p className="mt-3 font-heading text-4xl font-bold">
-              $6 <span className="text-2xl font-semibold">/ person</span>
-            </p>
-            <p className="mt-1 text-[#e7af4e]">30-person minimum ($180)</p>
-            <p className="mt-4 text-[#f6e2cd]/90">
-              Warm Salted & Cinnamon Sugar pretzel knots with white queso dip
-              and cream cheese icing.
-            </p>
-            <ul className="mt-4 flex flex-col gap-2 text-sm text-[#f6e2cd]/85">
-              <li>$25 delivery · Optional $25 queso warmer</li>
-              <li>Offices, schools, meetings & parties</li>
-            </ul>
-          </article>
+          <div className="grid md:grid-cols-2">
+            <article className="border-b border-[#212120]/15 py-8 md:border-r md:border-b-0 md:pr-10">
+              <div className="h-1 w-16 bg-[#7e1e0e]" />
+              <h3 className="mt-5 text-3xl font-bold">Drop-Off Office Boxes</h3>
+              <p className="mt-4 font-heading text-4xl text-[#7e1e0e]">
+                $6 <span className="text-2xl">/ person</span>
+              </p>
+              <p className="mt-1 text-sm tracking-wide text-[#212120]/70">
+                30-person minimum ($180)
+              </p>
+              <dl className="mt-6 divide-y divide-[#212120]/12 border-y border-[#212120]/12">
+                <Spec
+                  label="Included"
+                  value="Warm Salted & Cinnamon Sugar pretzel knots with white queso dip and cream cheese icing."
+                />
+                <Spec
+                  label="Delivery"
+                  value="$25 delivery · Optional $25 queso warmer"
+                />
+                <Spec
+                  label="Best for"
+                  value="Offices, schools, meetings & parties"
+                />
+              </dl>
+              <CateringOptionLink
+                option="drop-off"
+                className="mt-6 inline-block border-b border-[#7e1e0e] pb-0.5 text-sm font-semibold text-[#7e1e0e] hover:text-[#a42713]"
+              >
+                Select Drop-Off
+              </CateringOptionLink>
+            </article>
 
-          <article className="flex flex-col rounded-2xl border-2 border-[#a42713] bg-[#212120] p-6 text-[#f6e2cd] shadow-sm">
-            <p className="text-sm font-semibold tracking-wide text-[#e7af4e] uppercase">
-              On-Site Food Trailer
-            </p>
-            <p className="mt-3 font-heading text-4xl font-bold">
-              $8–$9 <span className="text-2xl font-semibold">/ person</span>
-            </p>
-            <p className="mt-1 text-[#e7af4e]">$300 minimum</p>
-            <p className="mt-4 text-[#f6e2cd]/90">
-              Full menu of extra large soft pretzels baked fresh on-site.
-            </p>
-            <ul className="mt-4 flex flex-col gap-2 text-sm text-[#f6e2cd]/85">
-              <li>Up to 3 hours of service · Huntsville area</li>
-              <li>Weddings, corporate events & festivals</li>
-            </ul>
-          </article>
+            <article className="py-8 md:pl-10">
+              <div className="h-1 w-16 bg-[#212120]" />
+              <h3 className="mt-5 text-3xl font-bold">On-Site Food Trailer</h3>
+              <p className="mt-4 font-heading text-4xl text-[#7e1e0e]">
+                $8–$9 <span className="text-2xl">/ person</span>
+              </p>
+              <p className="mt-1 text-sm tracking-wide text-[#212120]/70">
+                $300 minimum
+              </p>
+              <dl className="mt-6 divide-y divide-[#212120]/12 border-y border-[#212120]/12">
+                <Spec
+                  label="Included"
+                  value="Full menu of extra large soft pretzels baked fresh on-site."
+                />
+                <Spec
+                  label="Service"
+                  value="Up to 3 hours of service · Huntsville area"
+                />
+                <Spec
+                  label="Best for"
+                  value="Weddings, corporate events & festivals"
+                />
+              </dl>
+              <CateringOptionLink
+                option="trailer"
+                className="mt-6 inline-block border-b border-[#7e1e0e] pb-0.5 text-sm font-semibold text-[#7e1e0e] hover:text-[#a42713]"
+              >
+                Select Trailer
+              </CateringOptionLink>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section className="border-y border-[#7e1e0e]/15 bg-[#fffcf5]">
-        <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="text-3xl font-bold">How it works</h2>
-          <ol className="mt-6 grid gap-4 md:grid-cols-3">
-            <HowStep
-              step="1"
-              title="Choose your option & guest count"
-              body="Pick Drop-Off Office Boxes or the On-Site Food Trailer, then tell us how many people you are feeding."
-            />
-            <HowStep
-              step="2"
-              title="Send your event details"
-              body="Share the date, location, and any notes. We will follow up to confirm availability and pricing."
-            />
-            <HowStep
-              step="3"
-              title="50% deposit locks your date"
-              body="Once the details are confirmed, a 50% deposit holds the date for your event."
-            />
-          </ol>
+      <section className="mx-auto max-w-5xl px-4 py-12 md:py-16">
+        <h2 className="text-3xl font-bold">How it works</h2>
+        <ol className="mt-8 grid gap-8 border-t border-[#212120]/15 pt-8 md:grid-cols-3 md:gap-10">
+          <HowStep
+            step="01"
+            title="Choose your option & guest count"
+            body="Pick Drop-Off Office Boxes or the On-Site Food Trailer, then tell us how many people you are feeding."
+          />
+          <HowStep
+            step="02"
+            title="Send your event details"
+            body="Share the date, location, and any notes. We will follow up to confirm availability and pricing."
+          />
+          <HowStep
+            step="03"
+            title="50% deposit locks your date"
+            body="Once the details are confirmed, a 50% deposit holds the date for your event."
+          />
+        </ol>
+      </section>
+
+      <section className="border-y border-[#212120]/15 bg-[#f3dcc4]/45">
+        <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
+          <CateringEstimate />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <CateringEstimate />
-      </section>
-
-      <section id="inquire" className="scroll-mt-24 border-y border-[#7e1e0e]/15 bg-[#fffcf5]">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <section id="inquire" className="scroll-mt-24">
+        <div className="mx-auto grid max-w-5xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_16rem]">
           <div>
             <h2 className="text-3xl font-bold">Request catering</h2>
-            <p className="mt-2 max-w-2xl text-[#212120]/75">
+            <p className="mt-3 max-w-xl leading-relaxed text-[#212120]/75">
               Tell us about your event and we will get back to you. Prefer email?
               Write{" "}
               <a
                 href="mailto:adam@hotknotspretzels.com"
-                className="font-medium text-[#a42713] hover:underline"
+                className="font-medium text-[#7e1e0e] underline decoration-[#7e1e0e]/30 underline-offset-4 hover:decoration-[#7e1e0e]"
               >
                 adam@hotknotspretzels.com
               </a>
               .
             </p>
-            <div className="mt-6">
+            <div className="mt-8">
               <CateringInquiryForm />
             </div>
           </div>
-          <aside className="h-fit rounded-2xl bg-[#212120] p-5 text-[#f6e2cd]">
-            <p className="font-heading text-xl text-[#e7af4e]">Book with Hot Knots</p>
-            <p className="mt-2 text-sm text-[#f6e2cd]/80">
-              50% deposit locks your date.
+          <aside className="border-t border-[#212120]/15 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <p className="text-[0.7rem] font-semibold tracking-[0.2em] text-[#7e1e0e] uppercase">
+              Booking
             </p>
-            <div className="mt-5 flex flex-col gap-2 text-sm">
+            <p className="mt-3 font-heading text-2xl">50% deposit locks your date.</p>
+            <div className="mt-6 flex flex-col gap-2 text-sm">
               <a
                 href="mailto:adam@hotknotspretzels.com"
-                className="hover:text-[#e7af4e]"
+                className="hover:text-[#7e1e0e]"
               >
                 adam@hotknotspretzels.com
               </a>
               <a
                 href="https://www.instagram.com/hotknots_pretzels/"
-                className="hover:text-[#e7af4e]"
+                className="hover:text-[#7e1e0e]"
                 target="_blank"
                 rel="noreferrer"
               >
                 @hotknots_pretzels
               </a>
             </div>
-            <p className="mt-6 font-heading text-lg">Hand Tied. Real Butter.</p>
-            <p className="mt-1 text-sm text-[#f6e2cd]/80">
+            <p className="mt-8 font-heading text-xl text-[#7e1e0e]">
+              Hand Tied. Real Butter.
+            </p>
+            <p className="mt-1 text-sm text-[#212120]/65">
               Hard Days Call For Soft Pretzels.
             </p>
           </aside>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="text-3xl font-bold">Catering FAQ</h2>
-        <div className="mt-6 divide-y divide-[#7e1e0e]/15 rounded-2xl border border-[#7e1e0e]/15 bg-[#fffcf5]">
-          {FAQS.map((item) => (
-            <details key={item.question} className="group px-5 py-4">
-              <summary className="cursor-pointer list-none font-heading text-lg font-semibold marker:content-none">
-                <span className="flex items-center justify-between gap-4">
-                  {item.question}
-                  <span className="text-[#a42713] group-open:hidden">+</span>
-                  <span className="hidden text-[#a42713] group-open:inline">–</span>
-                </span>
-              </summary>
-              <p className="mt-2 text-[#212120]/75">{item.answer}</p>
-            </details>
-          ))}
+      <section className="border-t border-[#212120]/15">
+        <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
+          <h2 className="text-3xl font-bold">Catering FAQ</h2>
+          <div className="mt-8 divide-y divide-[#212120]/15 border-y border-[#212120]/15">
+            {FAQS.map((item) => (
+              <details key={item.question} className="group py-4">
+                <summary className="cursor-pointer list-none font-heading text-lg font-semibold marker:content-none">
+                  <span className="flex items-baseline justify-between gap-4">
+                    {item.question}
+                    <span className="text-sm font-sans font-medium tracking-wide text-[#7e1e0e] group-open:hidden">
+                      Open
+                    </span>
+                    <span className="hidden text-sm font-sans font-medium tracking-wide text-[#7e1e0e] group-open:inline">
+                      Close
+                    </span>
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-3xl leading-relaxed text-[#212120]/75">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </div>
   );
 }
 
-function FlavorCard({
+function FoodPlate({
   src,
   alt,
   label,
-  width,
-  height,
 }: {
   src: string;
   alt: string;
   label: string;
-  width: number;
-  height: number;
 }) {
   return (
-    <figure className="overflow-hidden rounded-2xl bg-[#212120] shadow-sm">
+    <figure>
       <Image
         src={src}
         alt={alt}
-        width={width}
-        height={height}
+        width={1152}
+        height={864}
         sizes="(min-width: 768px) 50vw, 100vw"
         className="aspect-[4/3] w-full object-cover"
       />
-      <figcaption className="px-4 py-3 text-center font-heading text-base font-semibold tracking-wide text-[#e7af4e] uppercase sm:text-lg">
+      <figcaption className="mt-3 border-t border-[#212120]/15 pt-3 text-sm tracking-[0.08em] text-[#212120]/80 uppercase">
         {label}
       </figcaption>
     </figure>
+  );
+}
+
+function Spec({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid gap-1 py-3 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-4">
+      <dt className="text-[0.7rem] font-semibold tracking-[0.16em] text-[#7e1e0e] uppercase">
+        {label}
+      </dt>
+      <dd className="leading-relaxed text-[#212120]/85">{value}</dd>
+    </div>
   );
 }
 
@@ -293,12 +340,10 @@ function HowStep({
   body: string;
 }) {
   return (
-    <li className="rounded-2xl border border-[#7e1e0e]/15 bg-[#f6e2cd]/60 p-5">
-      <p className="flex size-8 items-center justify-center rounded-full bg-[#a42713] text-sm font-bold text-[#f6e2cd]">
-        {step}
-      </p>
+    <li>
+      <p className="font-heading text-3xl text-[#7e1e0e]">{step}</p>
       <h3 className="mt-3 text-lg font-semibold">{title}</h3>
-      <p className="mt-2 text-sm text-[#212120]/75">{body}</p>
+      <p className="mt-2 text-sm leading-relaxed text-[#212120]/70">{body}</p>
     </li>
   );
 }
