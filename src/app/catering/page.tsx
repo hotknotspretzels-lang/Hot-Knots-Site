@@ -24,17 +24,17 @@ const FAQS = [
   {
     question: "How far do you travel?",
     answer:
-      "The On-Site Food Trailer offers up to 2 hours of service in the Huntsville area. Drop-Off Office Boxes include optional $25 delivery. If your event is farther out, tell us the location in your inquiry and we will confirm whether we can cover it.",
+      "The On-Site Food Trailer offers up to 3 hours of service in the Huntsville area. Drop-Off Office Boxes include optional $25 delivery. If your event is farther out, tell us the location in your inquiry and we will confirm whether we can cover it.",
   },
   {
     question: "What comes with Drop-Off Office Boxes?",
     answer:
-      "Warm Salted and Cinnamon Sugar pretzel knots with hot white queso and cream cheese icing. Delivery is $25, and a queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
+      "Warm Salted and Cinnamon Sugar pretzel knots with white queso dip and cream cheese icing. Delivery is $25, and a queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
   },
   {
     question: "How is the food trailer different from drop-off?",
     answer:
-      "Drop-Off Office Boxes are the two catering knot flavors with queso and cream cheese icing. The On-Site Food Trailer is a separate offering: the full menu of extra large soft pretzels, baked fresh on-site.",
+      "Drop-Off Office Boxes are the two catering knot flavors with white queso dip and cream cheese icing. The On-Site Food Trailer is a separate offering: the full menu of extra large soft pretzels, baked fresh on-site.",
   },
   {
     question: "What are the minimums?",
@@ -109,8 +109,8 @@ export default function CateringPage() {
           />
           <FlavorCard
             src="/images/catering-dips-queso-and-icing-4x3.jpg"
-            alt="Catering tubs of hot white queso on the left and cream cheese icing on the right, on dark slate"
-            label="Hot White Queso & Cream Cheese Icing"
+            alt="Catering tubs of white queso dip on the left and cream cheese icing on the right, on dark slate"
+            label="White Queso Dip & Cream Cheese Icing"
             width={1152}
             height={864}
           />
@@ -136,7 +136,7 @@ export default function CateringPage() {
             </p>
             <p className="mt-1 text-[#e7af4e]">30-person minimum ($180)</p>
             <p className="mt-4 text-[#f6e2cd]/90">
-              Warm Salted & Cinnamon Sugar pretzel knots with hot white queso
+              Warm Salted & Cinnamon Sugar pretzel knots with white queso dip
               and cream cheese icing.
             </p>
             <ul className="mt-4 flex flex-col gap-2 text-sm text-[#f6e2cd]/85">
@@ -157,7 +157,7 @@ export default function CateringPage() {
               Full menu of extra large soft pretzels baked fresh on-site.
             </p>
             <ul className="mt-4 flex flex-col gap-2 text-sm text-[#f6e2cd]/85">
-              <li>Up to 2 hours of service · Huntsville area</li>
+              <li>Up to 3 hours of service · Huntsville area</li>
               <li>Weddings, corporate events & festivals</li>
             </ul>
           </article>

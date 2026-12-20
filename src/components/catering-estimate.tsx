@@ -137,7 +137,7 @@ export function CateringEstimate() {
               {trailer.usedMinimum
                 ? `${formatUsd(TRAILER.minimumTotal)} minimum applied`
                 : `${guestCount} guests × ${formatUsd(TRAILER.pricePerPersonLow)}–${formatUsd(TRAILER.pricePerPersonHigh)}`}
-              . Up to 2 hours of service in the Huntsville area.
+              . Up to 3 hours of service in the Huntsville area.
             </p>
           </>
         )}
