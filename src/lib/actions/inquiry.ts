@@ -1,23 +1,33 @@
 "use server";
 
 import { createClient } from "@/lib/supabase";
-import { sendInquiryNotification } from "@/lib/email";
 import {
-  DEFAULT_FLAVOR_SPLIT,
+  sendBuyerConfirmation,
+  sendInquiryNotification,
+} from "@/lib/email";
+import {
   cateringOptionLabel,
   flavorSplitSummary,
+  fulfillmentLabel,
   isFlavorSplitValue,
+  isFulfillmentValue,
 } from "@/lib/catering";
+import { isIsoDate, isPastBusinessDate } from "@/lib/datetime";
 import type { InquiryType } from "@/lib/types";
 
 export type InquiryFormState = {
   success: boolean;
   error?: string;
+  attempt?: number;
 };
 
 function optionalText(formData: FormData, key: string): string | null {
   const raw = String(formData.get(key) ?? "").trim();
   return raw || null;
+}
+
+function fail(error: string): InquiryFormState {
+  return { success: false, error, attempt: Date.now() };
 }
 
 export async function submitInquiry(
@@ -28,17 +38,14 @@ export async function submitInquiry(
   const inquiryType = String(formData.get("inquiry_type") ?? "general") as InquiryType;
 
   if (!name) {
-    return { success: false, error: "Please enter your name." };
+    return fail("Please enter your name.");
   }
 
   const email = optionalText(formData, "email");
   const phone = optionalText(formData, "phone");
 
   if (!email && !phone) {
-    return {
-      success: false,
-      error: "Please provide an email or phone number so we can reach you.",
-    };
+    return fail("Please provide an email or phone number so we can reach you.");
   }
 
   const guestCountRaw = formData.get("guest_count");
@@ -53,22 +60,70 @@ export async function submitInquiry(
   const cateringOption = optionalText(formData, "catering_option");
   const quesoWarmer = optionalText(formData, "queso_warmer");
   const flavorSplitRaw = optionalText(formData, "flavor_split");
+  const fulfillmentRaw = optionalText(formData, "fulfillment");
+  const isCatering = inquiryType === "catering";
+
+  if (isCatering) {
+    if (!cateringOption) {
+      return fail("Please choose a catering option.");
+    }
+    if (!eventDate || !isIsoDate(eventDate)) {
+      return fail("Please choose an event date.");
+    }
+    if (isPastBusinessDate(eventDate)) {
+      return fail("Please choose today or a future event date.");
+    }
+    if (!guestCount || Number.isNaN(guestCount) || guestCount < 1) {
+      return fail("Please enter an estimated guest count.");
+    }
+    if (!eventLocation) {
+      return fail("Please enter the event location.");
+    }
+    if (!eventStartTime) {
+      return fail(
+        cateringOption === "drop-off"
+          ? "Please enter a serve / delivery time."
+          : "Please enter an event start time.",
+      );
+    }
+    if (
+      (cateringOption === "trailer" || cateringOption === "unsure") &&
+      !eventEndTime
+    ) {
+      return fail("Please enter an event end time.");
+    }
+    if (cateringOption === "drop-off" && !isFulfillmentValue(fulfillmentRaw)) {
+      return fail("Please choose delivery or pickup for Drop-Off Boxes.");
+    }
+    if (cateringOption === "drop-off" && !isFlavorSplitValue(flavorSplitRaw)) {
+      return fail("Please choose a flavor split for Drop-Off Boxes.");
+    }
+  }
+
   const flavorSplit =
-    cateringOption === "drop-off"
+    cateringOption === "drop-off" || cateringOption === "unsure"
       ? isFlavorSplitValue(flavorSplitRaw)
         ? flavorSplitRaw
-        : DEFAULT_FLAVOR_SPLIT
+        : null
       : null;
   const flavorSplitText = flavorSplitSummary(flavorSplit);
+  const fulfillment =
+    cateringOption === "drop-off" && isFulfillmentValue(fulfillmentRaw)
+      ? fulfillmentRaw
+      : null;
+  const fulfillmentText = fulfillmentLabel(fulfillment);
   const rawMessage = optionalText(formData, "message");
   const optionLabel = cateringOptionLabel(cateringOption);
   const detailLines = [
     optionLabel ? `Catering option: ${optionLabel}` : null,
     flavorSplitText ? `Flavor split: ${flavorSplitText}` : null,
+    fulfillmentText ? `Delivery / Pickup: ${fulfillmentText}` : null,
     quesoWarmer === "yes" ? "Electric queso warmer: Yes ($25 add-on)" : null,
     occasion ? `Occasion: ${occasion}` : null,
   ].filter((line): line is string => Boolean(line));
   const message = [...detailLines, rawMessage].filter(Boolean).join("\n\n") || null;
+  const storedEndTime =
+    cateringOption === "drop-off" ? null : eventEndTime;
 
   const supabase = createClient();
   const { error } = await supabase.from("inquiries").insert({
@@ -79,19 +134,18 @@ export async function submitInquiry(
     event_location: eventLocation,
     event_date: eventDate,
     event_start_time: eventStartTime,
-    event_end_time: eventEndTime,
+    event_end_time: storedEndTime,
     guest_count: guestCount && !Number.isNaN(guestCount) ? guestCount : null,
     message,
   });
 
   if (error) {
-    return {
-      success: false,
-      error: "Something went wrong submitting your inquiry. Please try emailing us directly.",
-    };
+    return fail(
+      "Something went wrong submitting your inquiry. Please try emailing us directly.",
+    );
   }
 
-  await sendInquiryNotification({
+  const notification = {
     inquiryType,
     name,
     email,
@@ -99,11 +153,24 @@ export async function submitInquiry(
     eventLocation,
     eventDate,
     eventStartTime,
-    eventEndTime,
+    eventEndTime: storedEndTime,
     guestCount: guestCount && !Number.isNaN(guestCount) ? guestCount : null,
     flavorSplit: flavorSplitText,
+    fulfillment: fulfillmentText,
+    cateringOption: optionLabel,
     message,
-  });
+  };
+
+  await sendInquiryNotification(notification);
+
+  try {
+    await sendBuyerConfirmation(notification);
+  } catch (confirmationError) {
+    console.error(
+      "Buyer confirmation email failed after the inquiry was saved:",
+      confirmationError,
+    );
+  }
 
   return { success: true };
 }

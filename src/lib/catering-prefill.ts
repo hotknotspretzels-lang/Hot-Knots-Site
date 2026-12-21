@@ -1,4 +1,8 @@
-import type { CateringOptionValue, FlavorSplitValue } from "@/lib/catering";
+import type {
+  CateringOptionValue,
+  FlavorSplitValue,
+  FulfillmentValue,
+} from "@/lib/catering";
 
 export const CATERING_PREFILL_EVENT = "hotknots-catering-prefill";
 
@@ -8,6 +12,7 @@ export type CateringPrefill = {
   notes?: string;
   quesoWarmer?: boolean;
   flavorSplit?: FlavorSplitValue;
+  fulfillment?: FulfillmentValue;
 };
 
 export function dispatchCateringPrefill(detail: CateringPrefill) {
