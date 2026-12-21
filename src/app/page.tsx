@@ -206,16 +206,17 @@ export default function Home() {
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-16">
           <div>
             <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-[#7e1e0e] uppercase">
-              Public trailer stops
+              Pop-ups and markets
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.015em]">
-              Find the trailer on the road
+              Catch the trailer around town
             </h2>
             <p className="mt-4 max-w-xl leading-relaxed text-[#212120]/75">
-              When we are not catering a private event, the Hot Knots trailer
-              serves extra large soft pretzels at festivals, markets, and
-              pop-ups around Huntsville. The public schedule stays here, one
-              click away from catering.
+              Catch the Hot Knots trailer at pop-ups, markets, and festivals
+              around Huntsville and Madison County. Check the schedule for
+              upcoming stops, then come by for extra large soft pretzels baked
+              fresh. Feeding an office, event, or gathering? Request catering
+              and we will bring the pretzels to you.
             </p>
             <div className="mt-6">
               <Link href="/find-the-trailer" className={secondaryButtonClass}>

@@ -68,14 +68,15 @@ export default function OurStoryPage() {
       <section className="border-b border-[#212120]/20 bg-[#fbf6ec]">
         <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
           <h2 className="text-3xl font-bold tracking-[-0.015em]">
-            Catering first, trailer stops second
+            Catering for gatherings, pretzels around town
           </h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-[#212120]/80">
-            Most of the planning that comes through this site is for a host, an
-            office manager, or an event planner who needs to feed a group. The
-            catering page lays out the two options, the minimums, and the
-            request form. When the trailer is out for a public stop, the
-            schedule lives on Find the Trailer.
+            Hot Knots serves offices, events, and gatherings across Huntsville
+            and Madison County with Drop-Off Boxes and the On-Site Food Trailer.
+            If you are feeding a group, the catering page has both options, the
+            minimums, and a request form. Locals can also catch the trailer at
+            pop-ups, markets, and festivals around town; upcoming stops are
+            listed on Find the Trailer.
           </p>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <figure>
