@@ -110,7 +110,7 @@ export default function CateringPage() {
               <dl className="mt-6 divide-y divide-[#212120]/15 border-y border-[#212120]/20">
                 <Spec
                   label="Portion"
-                  value="1 pretzel per person, served as warm Salted and Cinnamon Sugar pretzel knots."
+                  value="1 pretzel per person, served as warm Salted or Cinnamon Sugar pretzel knots."
                 />
                 <Spec
                   label="Included"
