@@ -1,6 +1,9 @@
 export const TAX_NOTE =
   "Prices are before tax. Tax is added at checkout or on the final invoice.";
 
+export const CATERING_TAX_NOTE =
+  "Prices are before tax. Tax is added on the final invoice and is not included in the estimate.";
+
 export const MENU_CATEGORIES = [
   {
     name: "Savory Pretzels",

@@ -18,11 +18,16 @@ import type { InquiryType } from "@/lib/types";
 export type InquiryFormState = {
   success: boolean;
   error?: string;
+  attempt?: number;
 };
 
 function optionalText(formData: FormData, key: string): string | null {
   const raw = String(formData.get(key) ?? "").trim();
   return raw || null;
+}
+
+function fail(error: string): InquiryFormState {
+  return { success: false, error, attempt: Date.now() };
 }
 
 export async function submitInquiry(
@@ -33,17 +38,14 @@ export async function submitInquiry(
   const inquiryType = String(formData.get("inquiry_type") ?? "general") as InquiryType;
 
   if (!name) {
-    return { success: false, error: "Please enter your name." };
+    return fail("Please enter your name.");
   }
 
   const email = optionalText(formData, "email");
   const phone = optionalText(formData, "phone");
 
   if (!email && !phone) {
-    return {
-      success: false,
-      error: "Please provide an email or phone number so we can reach you.",
-    };
+    return fail("Please provide an email or phone number so we can reach you.");
   }
 
   const guestCountRaw = formData.get("guest_count");
@@ -63,49 +65,38 @@ export async function submitInquiry(
 
   if (isCatering) {
     if (!cateringOption) {
-      return { success: false, error: "Please choose a catering option." };
+      return fail("Please choose a catering option.");
     }
     if (!eventDate || !isIsoDate(eventDate)) {
-      return { success: false, error: "Please choose an event date." };
+      return fail("Please choose an event date.");
     }
     if (isPastBusinessDate(eventDate)) {
-      return {
-        success: false,
-        error: "Please choose today or a future event date.",
-      };
+      return fail("Please choose today or a future event date.");
     }
     if (!guestCount || Number.isNaN(guestCount) || guestCount < 1) {
-      return { success: false, error: "Please enter an estimated guest count." };
+      return fail("Please enter an estimated guest count.");
     }
     if (!eventLocation) {
-      return { success: false, error: "Please enter the event location." };
+      return fail("Please enter the event location.");
     }
     if (!eventStartTime) {
-      return {
-        success: false,
-        error:
-          cateringOption === "drop-off"
-            ? "Please enter a serve / delivery time."
-            : "Please enter an event start time.",
-      };
+      return fail(
+        cateringOption === "drop-off"
+          ? "Please enter a serve / delivery time."
+          : "Please enter an event start time.",
+      );
     }
     if (
       (cateringOption === "trailer" || cateringOption === "unsure") &&
       !eventEndTime
     ) {
-      return { success: false, error: "Please enter an event end time." };
+      return fail("Please enter an event end time.");
     }
     if (cateringOption === "drop-off" && !isFulfillmentValue(fulfillmentRaw)) {
-      return {
-        success: false,
-        error: "Please choose delivery or pickup for Drop-Off Boxes.",
-      };
+      return fail("Please choose delivery or pickup for Drop-Off Boxes.");
     }
     if (cateringOption === "drop-off" && !isFlavorSplitValue(flavorSplitRaw)) {
-      return {
-        success: false,
-        error: "Please choose a flavor split for Drop-Off Boxes.",
-      };
+      return fail("Please choose a flavor split for Drop-Off Boxes.");
     }
   }
 
@@ -149,10 +140,9 @@ export async function submitInquiry(
   });
 
   if (error) {
-    return {
-      success: false,
-      error: "Something went wrong submitting your inquiry. Please try emailing us directly.",
-    };
+    return fail(
+      "Something went wrong submitting your inquiry. Please try emailing us directly.",
+    );
   }
 
   const notification = {

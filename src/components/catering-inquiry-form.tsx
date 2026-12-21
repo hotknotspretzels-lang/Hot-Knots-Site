@@ -31,11 +31,15 @@ const fieldClass =
   "rounded-[3px] border-[#212120]/25 bg-[#f6efe0] focus-visible:border-[#7e1e0e] focus-visible:ring-[#7e1e0e]/20";
 
 function mergeNotes(current: string, incoming: string) {
-  const existing = current.trim();
   const next = incoming.trim();
-  if (!next) return current;
+  const existing = current
+    .split("\n")
+    .filter((line) => !line.startsWith("Working estimate:"))
+    .join("\n")
+    .trim();
+  if (!next) return existing;
   if (!existing) return next;
-  if (existing.includes(next)) return current;
+  if (existing.includes(next)) return existing;
   return `${existing}\n\n${next}`;
 }
 
@@ -130,7 +134,11 @@ export function CateringInquiryForm() {
       : "Venue name or address";
 
   return (
-    <form action={formAction} className="flex flex-col gap-5">
+    <form
+      key={state.attempt ?? "ready"}
+      action={formAction}
+      className="flex flex-col gap-5"
+    >
       <input type="hidden" name="inquiry_type" value="catering" />
 
       <div className="grid gap-5 sm:grid-cols-2">

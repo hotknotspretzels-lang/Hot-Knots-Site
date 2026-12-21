@@ -18,7 +18,7 @@ import { dispatchCateringPrefill } from "@/lib/catering-prefill";
 import { FlavorSplitPicker } from "@/components/flavor-split-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { TAX_NOTE } from "@/lib/menu";
+import { CATERING_TAX_NOTE } from "@/lib/menu";
 import { cn } from "@/lib/utils";
 
 type Track = "drop-off" | "trailer";
@@ -93,7 +93,7 @@ export function CateringEstimate() {
         <h2 className="text-3xl font-bold text-[#212120]">Estimate your total</h2>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#212120]/70">
           Pick a catering option and guest count to see a working estimate.
-          Final pricing is confirmed when we reply. {TAX_NOTE}
+          Final pricing is confirmed when we reply. {CATERING_TAX_NOTE}
         </p>
       </div>
 
@@ -256,7 +256,7 @@ export function CateringEstimate() {
             </p>
           </>
         )}
-        <p className="mt-3 text-sm text-[#212120]/70">{TAX_NOTE}</p>
+        <p className="mt-3 text-sm text-[#212120]/70">{CATERING_TAX_NOTE}</p>
         <button
           type="button"
           onClick={requestEstimate}

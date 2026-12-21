@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CateringEstimate } from "@/components/catering-estimate";
 import { CateringInquiryForm } from "@/components/catering-inquiry-form";
 import { CateringOptionLink } from "@/components/catering-option-link";
-import { TAX_NOTE } from "@/lib/menu";
+import { CATERING_TAX_NOTE } from "@/lib/menu";
 
 export const metadata = {
   title: "Catering | Hot Knots Pretzels",
@@ -41,7 +41,7 @@ const FAQS = [
   {
     question: "What are the minimums?",
     answer:
-      "Drop-Off Boxes have a 30-person minimum ($180). The On-Site Food Trailer has a $300 minimum. Catering prices are before tax; tax is added on the final invoice.",
+      "Drop-Off Boxes have a 30-person minimum ($180). The On-Site Food Trailer has a $300 minimum. Catering prices are before tax; tax is added on the final invoice and is not included in the estimate.",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function CateringPage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#212120]/80">
             Skip the cold sandwich trays. Fresh, warm soft pretzels delivered to
             your door or baked live from our trailer—starting at $6/person.
-            Prices are before tax.
+            Prices are before tax. Tax is added on the final invoice.
           </p>
           <p className="mt-4 font-heading text-2xl font-bold tracking-[-0.015em] text-[#7e1e0e]">
             Hand Tied. Real Butter.
@@ -100,7 +100,7 @@ export default function CateringPage() {
               <p className="mt-1 text-sm tracking-wide text-[#212120]/70">
                 1 pretzel per person · 30-person minimum ($180)
               </p>
-              <p className="mt-1 text-sm text-[#212120]/65">{TAX_NOTE}</p>
+              <p className="mt-1 text-sm text-[#212120]/65">{CATERING_TAX_NOTE}</p>
               <dl className="mt-6 divide-y divide-[#212120]/15 border-y border-[#212120]/20">
                 <Spec
                   label="Portion"
@@ -154,7 +154,7 @@ export default function CateringPage() {
               <p className="mt-1 text-sm tracking-wide text-[#212120]/70">
                 $8–$9 per person depending on the pretzels chosen · $300 minimum
               </p>
-              <p className="mt-1 text-sm text-[#212120]/65">{TAX_NOTE}</p>
+              <p className="mt-1 text-sm text-[#212120]/65">{CATERING_TAX_NOTE}</p>
               <dl className="mt-6 divide-y divide-[#212120]/15 border-y border-[#212120]/20">
                 <Spec
                   label="Pricing"
