@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,11 +15,12 @@ export function NewsletterForm() {
     subscribeToNewsletter,
     initialState,
   );
+  const [email, setEmail] = useState("");
 
   if (state.success) {
     return (
-      <p className="text-sm text-pretzel-crust-foreground/90">
-        You&apos;re in! Welcome to the Knot-work.
+      <p className="text-sm text-[#212120]/80">
+        You&apos;re in. Welcome to the Knot-work.
       </p>
     );
   }
@@ -33,14 +34,20 @@ export function NewsletterForm() {
           placeholder="you@email.com"
           aria-label="Email address"
           required
-          className="bg-background/10 text-pretzel-crust-foreground placeholder:text-pretzel-crust-foreground/50 border-pretzel-crust-foreground/30"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          className="rounded-[3px] border-[#212120]/25 bg-[#f6efe0] text-[#212120] placeholder:text-[#212120]/45"
         />
-        <Button type="submit" disabled={isPending} variant="secondary">
+        <Button
+          type="submit"
+          disabled={isPending}
+          className="rounded-[3px] bg-[#7e1e0e] text-[#f6efe0] hover:bg-[#a42713]"
+        >
           {isPending ? "Joining…" : "Join"}
         </Button>
       </div>
       {state.error ? (
-        <p className="text-xs text-pretzel-crust-foreground/80">{state.error}</p>
+        <p className="text-xs text-[#7e1e0e]">{state.error}</p>
       ) : null}
     </form>
   );

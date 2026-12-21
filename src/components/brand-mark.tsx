@@ -9,7 +9,7 @@ export function BrandMark({
   className?: string;
 }) {
   return (
-    <span className={cn("font-heading flex items-center text-foreground", className)}>
+    <span className={cn("font-heading flex items-center text-[#212120]", className)}>
       <Image
         src="/logo-mark-pretzel.png"
         alt="Hot Knots Pretzels"
