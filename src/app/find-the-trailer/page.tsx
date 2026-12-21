@@ -3,13 +3,16 @@ import { createClient } from "@/lib/supabase";
 import type { PublicEventDay } from "@/lib/types";
 import { EVENT_TYPE_LABELS } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
+import { primaryButtonClass, textLinkClass } from "@/lib/editorial";
 import { FindTrailerNav } from "./find-trailer-nav";
 
-export const metadata = {
-  title: "Find the Trailer | Hot Knots",
+export const metadata = pageMetadata({
+  title: "Find the Trailer",
   description:
-    "Find the Hot Knots food truck near you. See our upcoming schedule of festivals, farmers markets, and pop-ups across Northern Alabama.",
-};
+    "Find the Hot Knots food trailer in Huntsville. See upcoming public stops, festivals, and pop-ups. For private events, request catering.",
+  path: "/find-the-trailer",
+});
 
 export const dynamic = "force-dynamic";
 
@@ -120,110 +123,190 @@ export default async function FindTheTrailerPage({
   const nextEvent = highlights[0]?.events;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16">
-      <h1 className="text-3xl font-bold">Find the Trailer</h1>
-      <p className="mt-2 text-muted-foreground">
-        Find us out on the road — here&apos;s where we&apos;re headed next.
-      </p>
-
-      <div className="mt-10 flex flex-col gap-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-heading text-xl">Calendar</h2>
-          <FindTrailerNav
-            monthLabel={monthLabel}
-            year={year}
-            monthIndex={monthIndex}
-          />
+    <div className="bg-[#f6efe0] text-[#212120]">
+      <section className="border-b border-[#212120]/20 bg-[#efe2cc]">
+        <div className="mx-auto max-w-5xl px-4 py-10 md:py-12">
+          <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-[#7e1e0e] uppercase">
+            Private events
+          </p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-bold tracking-[-0.015em] sm:text-4xl">
+            Need pretzels for your own gathering?
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-[#212120]/80">
+            Drop-Off Boxes and the On-Site Food Trailer are booked through the
+            catering page. This schedule is for public trailer stops.
+          </p>
+          <div className="mt-6">
+            <Link href="/catering" className={primaryButtonClass}>
+              Request Catering
+            </Link>
+          </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border bg-border">
-          {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-            <div
-              key={d}
-              className="bg-muted px-1 py-1 text-center text-xs font-medium text-muted-foreground"
-            >
-              {d}
+      <section className="border-b border-[#212120]/20">
+        <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
+          <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-[#7e1e0e] uppercase">
+            Public schedule
+          </p>
+          <h1 className="mt-4 text-5xl leading-[0.95] font-extrabold tracking-[-0.015em] sm:text-6xl">
+            Find the Trailer
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#212120]/80">
+            Here is where the Hot Knots trailer is headed next around
+            Huntsville. Come by for extra large soft pretzels when we are out
+            on the road.
+          </p>
+
+          <div className="mt-10 flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="font-heading text-2xl font-bold tracking-[-0.015em]">
+                Calendar
+              </h2>
+              <FindTrailerNav
+                monthLabel={monthLabel}
+                year={year}
+                monthIndex={monthIndex}
+              />
             </div>
-          ))}
-          {days.map((day) => {
-            const key = toDateKey(day);
-            const inMonth = day.getMonth() === monthIndex - 1;
-            const isToday = key === todayKey;
-            const isSelected = dayParam === key;
-            const dayEvents = eventsByDay.get(key) ?? [];
 
-            return (
-              <Link
-                key={key}
-                href={`/find-the-trailer?month=${monthKey}&day=${key}`}
-                className={cn(
-                  "flex min-h-20 flex-col gap-1 bg-background p-1.5 transition-colors hover:bg-accent/40 sm:min-h-24",
-                  !inMonth && "bg-muted/30",
-                  isSelected && "ring-1 ring-inset ring-primary/50",
-                )}
-              >
-                <span
-                  className={cn(
-                    "flex size-6 items-center justify-center rounded-full text-xs",
-                    isToday
-                      ? "bg-primary font-semibold text-primary-foreground"
-                      : inMonth
-                        ? "text-foreground"
-                        : "text-muted-foreground",
-                    isSelected &&
-                      !isToday &&
-                      "bg-brand-gold font-semibold text-brand-gold-foreground",
-                  )}
+            <div className="grid grid-cols-7 border border-[#212120]/20">
+              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
+                <div
+                  key={d}
+                  className="border-b border-[#212120]/20 bg-[#efe2cc] px-1 py-2 text-center text-[0.7rem] font-semibold tracking-[0.12em] text-[#212120]/70 uppercase"
                 >
-                  {day.getDate()}
-                </span>
-                <div className="flex flex-col gap-0.5">
-                  {dayEvents.slice(0, 2).map((d) => (
-                    <span
-                      key={d.id}
-                      className="truncate rounded bg-primary/10 px-1 py-0.5 text-[0.65rem] text-primary"
-                    >
-                      {d.events.name}
-                    </span>
-                  ))}
-                  {dayEvents.length > 2 ? (
-                    <span className="text-[0.65rem] text-muted-foreground">
-                      +{dayEvents.length - 2} more
-                    </span>
-                  ) : null}
+                  {d}
                 </div>
-              </Link>
-            );
-          })}
-        </div>
+              ))}
+              {days.map((day) => {
+                const key = toDateKey(day);
+                const inMonth = day.getMonth() === monthIndex - 1;
+                const isToday = key === todayKey;
+                const isSelected = dayParam === key;
+                const dayEvents = eventsByDay.get(key) ?? [];
 
-        <div className="rounded-lg border p-4">
-          {!dayParam && (
-            <p className="text-sm text-muted-foreground">
-              Click a day above to see what&apos;s happening.
-            </p>
-          )}
-          {dayParam && (
-            <>
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">{selectedDateLabel}</h3>
-                <Link
-                  href={`/find-the-trailer?month=${monthKey}`}
-                  className="text-sm text-muted-foreground hover:text-foreground"
-                >
-                  Clear
-                </Link>
-              </div>
-              {selectedEvents.length === 0 ? (
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Nothing scheduled for this day.
+                return (
+                  <Link
+                    key={key}
+                    href={`/find-the-trailer?month=${monthKey}&day=${key}`}
+                    className={cn(
+                      "flex min-h-20 flex-col gap-1 border-r border-b border-[#212120]/15 bg-[#f6efe0] p-1.5 transition-colors hover:bg-[#fbf6ec] sm:min-h-24",
+                      !inMonth && "bg-[#efe2cc]/50",
+                      isSelected && "bg-[#fbf6ec] ring-1 ring-inset ring-[#7e1e0e]",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex size-6 items-center justify-center text-xs",
+                        isToday
+                          ? "bg-[#7e1e0e] font-semibold text-[#f6efe0]"
+                          : inMonth
+                            ? "text-[#212120]"
+                            : "text-[#212120]/45",
+                        isSelected &&
+                          !isToday &&
+                          "bg-[#212120] font-semibold text-[#f6efe0]",
+                      )}
+                    >
+                      {day.getDate()}
+                    </span>
+                    <div className="flex flex-col gap-0.5">
+                      {dayEvents.slice(0, 2).map((d) => (
+                        <span
+                          key={d.id}
+                          className="truncate text-[0.65rem] leading-tight text-[#7e1e0e]"
+                        >
+                          {d.events.name}
+                        </span>
+                      ))}
+                      {dayEvents.length > 2 ? (
+                        <span className="text-[0.65rem] text-[#212120]/55">
+                          +{dayEvents.length - 2} more
+                        </span>
+                      ) : null}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="border border-[#212120]/20 p-4">
+              {!dayParam && (
+                <p className="text-sm text-[#212120]/70">
+                  Click a day above to see what&apos;s happening.
+                </p>
+              )}
+              {dayParam && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-semibold">{selectedDateLabel}</h3>
+                    <Link
+                      href={`/find-the-trailer?month=${monthKey}`}
+                      className="text-sm text-[#212120]/65 hover:text-[#212120]"
+                    >
+                      Clear
+                    </Link>
+                  </div>
+                  {selectedEvents.length === 0 ? (
+                    <p className="mt-2 text-sm text-[#212120]/70">
+                      Nothing scheduled for this day.
+                    </p>
+                  ) : (
+                    <div className="mt-3 divide-y divide-[#212120]/15 border-y border-[#212120]/20">
+                      {selectedEvents.map((d) => (
+                        <div key={d.id} className="py-3">
+                          <div className="font-heading text-lg font-bold tracking-[-0.015em]">
+                            {d.events.name}
+                          </div>
+                          <div className="mt-1 text-sm text-[#212120]/70">
+                            {[
+                              formatTimeRange(d),
+                              EVENT_TYPE_LABELS[d.events.event_type],
+                              d.events.location,
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-10 md:grid-cols-2">
+            <div>
+              <h2 className="mb-4 font-heading text-2xl font-bold tracking-[-0.015em]">
+                Upcoming Highlights
+              </h2>
+              {highlights.length === 0 ? (
+                <p className="text-sm leading-relaxed text-[#212120]/70">
+                  No upcoming public events on the calendar right now. Check
+                  back soon, or{" "}
+                  <Link href="/catering" className={textLinkClass}>
+                    request catering
+                  </Link>{" "}
+                  for your own event.
                 </p>
               ) : (
-                <div className="mt-2 flex flex-col gap-2">
-                  {selectedEvents.map((d) => (
-                    <div key={d.id} className="rounded-md border p-2">
-                      <div className="font-medium">{d.events.name}</div>
-                      <div className="text-sm text-muted-foreground">
+                <ul className="divide-y divide-[#212120]/15 border-y border-[#212120]/20">
+                  {highlights.map((d) => (
+                    <li key={d.id} className="py-4">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-heading text-lg font-bold tracking-[-0.015em]">
+                          {d.events.name}
+                        </span>
+                        <span className="shrink-0 text-sm text-[#212120]/65">
+                          {new Date(d.day_date + "T00:00:00").toLocaleDateString(
+                            undefined,
+                            { weekday: "short", month: "short", day: "numeric" },
+                          )}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-sm text-[#212120]/70">
                         {[
                           formatTimeRange(d),
                           EVENT_TYPE_LABELS[d.events.event_type],
@@ -232,67 +315,32 @@ export default async function FindTheTrailerPage({
                           .filter(Boolean)
                           .join(" · ")}
                       </div>
-                    </div>
+                    </li>
                   ))}
+                </ul>
+              )}
+            </div>
+
+            <div>
+              <h2 className="mb-4 font-heading text-2xl font-bold tracking-[-0.015em]">
+                Where We&apos;ll Be
+              </h2>
+              {nextEvent?.location ? (
+                <iframe
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(nextEvent.location)}&output=embed`}
+                  className="aspect-video w-full border border-[#212120]/25"
+                  loading="lazy"
+                  title={`Map to ${nextEvent.name}`}
+                />
+              ) : (
+                <div className="flex aspect-video w-full items-center justify-center border border-[#212120]/25 bg-[#efe2cc] p-4 text-center text-sm text-[#212120]/70">
+                  Location for our next stop will be posted soon — check back!
                 </div>
               )}
-            </>
-          )}
-        </div>
-      </div>
-
-      <div className="mt-16 grid gap-10 md:grid-cols-2">
-        <div>
-          <h2 className="mb-4 font-heading text-xl">Upcoming Highlights</h2>
-          {highlights.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No upcoming public events on the calendar right now — check back soon,
-              or book us for your own event.
-            </p>
-          ) : (
-            <ul className="flex flex-col gap-3">
-              {highlights.map((d) => (
-                <li key={d.id} className="rounded-lg border bg-card p-4">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-medium">{d.events.name}</span>
-                    <span className="shrink-0 text-sm text-muted-foreground">
-                      {new Date(d.day_date + "T00:00:00").toLocaleDateString(
-                        undefined,
-                        { weekday: "short", month: "short", day: "numeric" },
-                      )}
-                    </span>
-                  </div>
-                  <div className="mt-1 text-sm text-muted-foreground">
-                    {[
-                      formatTimeRange(d),
-                      EVENT_TYPE_LABELS[d.events.event_type],
-                      d.events.location,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div>
-          <h2 className="mb-4 font-heading text-xl">Where We&apos;ll Be</h2>
-          {nextEvent?.location ? (
-            <iframe
-              src={`https://www.google.com/maps?q=${encodeURIComponent(nextEvent.location)}&output=embed`}
-              className="aspect-video w-full rounded-lg border"
-              loading="lazy"
-              title={`Map to ${nextEvent.name}`}
-            />
-          ) : (
-            <div className="flex aspect-video w-full items-center justify-center rounded-lg border bg-muted/40 p-4 text-center text-sm text-muted-foreground">
-              Location for our next stop will be posted soon — check back!
             </div>
-          )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

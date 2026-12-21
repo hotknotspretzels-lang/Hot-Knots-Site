@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { secondaryButtonClass } from "@/lib/editorial";
 
 export function FindTrailerNav({
   monthLabel,
@@ -28,16 +28,18 @@ export function FindTrailerNav({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="outline" size="sm" onClick={() => go(-1)}>
+      <button type="button" className={secondaryButtonClass} onClick={() => go(-1)}>
         ← Prev
-      </Button>
-      <Button variant="outline" size="sm" onClick={goToday}>
+      </button>
+      <button type="button" className={secondaryButtonClass} onClick={goToday}>
         Today
-      </Button>
-      <Button variant="outline" size="sm" onClick={() => go(1)}>
+      </button>
+      <button type="button" className={secondaryButtonClass} onClick={() => go(1)}>
         Next →
-      </Button>
-      <span className="ml-2 font-heading text-sm font-medium">{monthLabel}</span>
+      </button>
+      <span className="ml-2 font-heading text-sm font-bold tracking-[-0.015em]">
+        {monthLabel}
+      </span>
     </div>
   );
 }

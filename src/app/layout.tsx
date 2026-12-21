@@ -3,6 +3,7 @@ import { Bitter, DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { rootMetadata } from "@/lib/seo";
 
 const dmSans = DM_Sans({
   variable: "--font-sans",
@@ -21,11 +22,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Hot Knots | Northern Alabama's Premier Soft Pretzel Vendor",
-  description:
-    "Hot Knots is Northern Alabama's premier soft pretzel food truck. See our menu, find our schedule, and book us for catering or your next event.",
-};
+export const metadata: Metadata = rootMetadata;
 
 export default function RootLayout({
   children,
@@ -37,7 +34,7 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${bitter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-[#f6efe0] text-[#212120]">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

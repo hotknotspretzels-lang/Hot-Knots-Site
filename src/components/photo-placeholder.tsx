@@ -15,7 +15,7 @@ export function PhotoPlaceholder({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-foreground/20 bg-muted/40 p-4 text-center",
+        "flex flex-col items-center justify-center gap-2 border border-dashed border-[#212120]/25 bg-[#efe2cc] p-4 text-center",
         aspect,
         className,
       )}

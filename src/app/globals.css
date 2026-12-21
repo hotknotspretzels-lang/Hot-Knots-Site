@@ -38,33 +38,33 @@
 }
 
 :root {
-  /* Salt Cream */
+  /* Warm cream */
   --background: #f6efe0;
-  /* Char */
-  --foreground: #2a2320;
-  --card: #fffcf5;
-  --card-foreground: #2a2320;
-  --popover: #fffcf5;
-  --popover-foreground: #2a2320;
-  /* Hot Brick */
-  --primary: #c13b22;
+  /* Charcoal ink */
+  --foreground: #212120;
+  --card: #fbf6ec;
+  --card-foreground: #212120;
+  --popover: #fbf6ec;
+  --popover-foreground: #212120;
+  /* Crimson */
+  --primary: #7e1e0e;
   --primary-foreground: #f6efe0;
-  --secondary: #efe4cf;
-  --secondary-foreground: #2a2320;
-  --muted: color-mix(in oklch, #2a2320 6%, #f6efe0);
-  --muted-foreground: color-mix(in oklch, #2a2320 60%, #f6efe0);
-  --accent: color-mix(in oklch, #ecab20 25%, #f6efe0);
-  --accent-foreground: #2a2320;
-  /* Bavarian Mustard */
-  --brand-gold: #ecab20;
-  --brand-gold-foreground: #2a2320;
-  /* Pretzel Crust */
-  --pretzel-crust: #6e3b1e;
+  /* Parchment */
+  --secondary: #efe2cc;
+  --secondary-foreground: #212120;
+  --muted: #efe2cc;
+  --muted-foreground: color-mix(in oklch, #212120 65%, #f6efe0);
+  --accent: #efe2cc;
+  --accent-foreground: #212120;
+  /* Gold, used sparingly */
+  --brand-gold: #e7af4e;
+  --brand-gold-foreground: #212120;
+  --pretzel-crust: #212120;
   --pretzel-crust-foreground: #f6efe0;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: color-mix(in oklch, #2a2320 15%, transparent);
-  --input: color-mix(in oklch, #2a2320 15%, transparent);
-  --ring: #c13b22;
+  --border: color-mix(in oklch, #212120 20%, transparent);
+  --input: color-mix(in oklch, #212120 25%, transparent);
+  --ring: #7e1e0e;
   --radius: 0.25rem;
 }
 

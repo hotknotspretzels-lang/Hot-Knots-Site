@@ -4,13 +4,24 @@ import Link from "next/link";
 import { CateringEstimate } from "@/components/catering-estimate";
 import { CateringInquiryForm } from "@/components/catering-inquiry-form";
 import { CateringOptionLink } from "@/components/catering-option-link";
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_PHONE_DISPLAY,
+  BUSINESS_PHONE_TEL,
+  FACEBOOK_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+} from "@/lib/business";
 import { CATERING_TAX_NOTE } from "@/lib/menu";
+import { pageMetadata } from "@/lib/seo";
+import { primaryButtonClass, secondaryButtonClass } from "@/lib/editorial";
 
-export const metadata = {
-  title: "Catering | Hot Knots Pretzels",
+export const metadata = pageMetadata({
+  title: "Catering",
   description:
     "Book Hot Knots pretzel catering in Huntsville and Madison County. Drop-Off Boxes are $6 per person, and the On-Site Food Trailer is $8–$9 per person.",
-};
+  path: "/catering",
+});
 
 const FAQS = [
   {
@@ -44,11 +55,6 @@ const FAQS = [
       "Drop-Off Boxes have a 30-person minimum ($180). The On-Site Food Trailer has a $300 minimum. Catering prices are before tax; tax is added on the final invoice and is not included in the estimate.",
   },
 ];
-
-const primaryButtonClass =
-  "inline-flex items-center justify-center rounded-[3px] bg-[#7e1e0e] px-5 py-2.5 text-sm font-semibold text-[#f6efe0] hover:bg-[#a42713]";
-const secondaryButtonClass =
-  "inline-flex items-center justify-center rounded-[3px] border border-[#212120] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#212120] hover:bg-[#212120] hover:text-[#f6efe0]";
 
 export default function CateringPage() {
   return (
@@ -278,18 +284,29 @@ export default function CateringPage() {
             </ul>
             <div className="mt-6 flex flex-col gap-2 text-sm">
               <a
-                href="mailto:adam@hotknotspretzels.com"
+                href={`mailto:${BUSINESS_EMAIL}`}
                 className="hover:text-[#7e1e0e]"
               >
-                adam@hotknotspretzels.com
+                {BUSINESS_EMAIL}
+              </a>
+              <a href={BUSINESS_PHONE_TEL} className="hover:text-[#7e1e0e]">
+                {BUSINESS_PHONE_DISPLAY}
               </a>
               <a
-                href="https://www.instagram.com/hotknots_pretzels/"
+                href={INSTAGRAM_URL}
                 className="hover:text-[#7e1e0e]"
                 target="_blank"
                 rel="noreferrer"
               >
-                @hotknots_pretzels
+                {INSTAGRAM_HANDLE}
+              </a>
+              <a
+                href={FACEBOOK_URL}
+                className="hover:text-[#7e1e0e]"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Facebook
               </a>
             </div>
             <p className="mt-8 font-heading text-xl font-bold tracking-[-0.015em] text-[#7e1e0e]">
