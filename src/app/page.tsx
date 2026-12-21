@@ -1,22 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase";
-import type { MenuItem } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { MENU_CATEGORIES, TAX_NOTE, formatMenuPrice } from "@/lib/menu";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-  const supabase = createClient();
-  const { data: menuItems } = await supabase
-    .from("menu_items")
-    .select("*")
-    .eq("is_active", true)
-    .order("name", { ascending: true })
-    .limit(3);
-
-  const featured = (menuItems ?? []) as MenuItem[];
+export default function Home() {
+  const featured = MENU_CATEGORIES[0].items.slice(0, 3);
 
   return (
     <div className="flex flex-col">
@@ -61,9 +50,9 @@ export default async function Home() {
           >
             <h2 className="text-xl font-semibold">Pretzel Catering</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Drop-Off Boxes are $6 per person. The On-Site Food Trailer
-              is $8–$9 per person. See both options, minimums, and the inquiry
-              form on the catering page.
+              Drop-Off Boxes are $6 per person, with 1 pretzel per person. The
+              On-Site Food Trailer is $8–$9 per person, depending on the pretzels
+              chosen from the full menu. Prices are before tax.
             </p>
             <div className="mt-5">
               <Button
@@ -75,35 +64,34 @@ export default async function Home() {
         </div>
       </section>
 
-      {featured.length > 0 ? (
-        <section className="border-t bg-accent/30">
-          <div className="mx-auto w-full max-w-5xl px-4 py-16">
-            <h2 className="mb-6 text-2xl font-semibold">From the menu</h2>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {featured.map((item) => (
-                <Card key={item.id}>
-                  <CardHeader>
-                    <CardTitle className="flex items-baseline justify-between text-base">
-                      <span>{item.name}</span>
-                      <span className="text-muted-foreground">
-                        ${item.price.toFixed(2)}
-                      </span>
-                    </CardTitle>
-                  </CardHeader>
-                </Card>
-              ))}
-            </div>
-            <div className="mt-6">
-              <Button
-                variant="link"
-                className="px-0"
-                nativeButton={false}
-                render={<Link href="/menu">View Full Menu →</Link>}
-              />
-            </div>
+      <section className="border-t bg-accent/30">
+        <div className="mx-auto w-full max-w-5xl px-4 py-16">
+          <h2 className="mb-6 text-2xl font-semibold">From the menu</h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {featured.map((item) => (
+              <Card key={item.name}>
+                <CardHeader>
+                  <CardTitle className="flex items-baseline justify-between text-base">
+                    <span>{item.name}</span>
+                    <span className="text-muted-foreground">
+                      {formatMenuPrice(item.price)}
+                    </span>
+                  </CardTitle>
+                </CardHeader>
+              </Card>
+            ))}
           </div>
-        </section>
-      ) : null}
+          <p className="mt-4 text-sm text-muted-foreground">{TAX_NOTE}</p>
+          <div className="mt-6">
+            <Button
+              variant="link"
+              className="px-0"
+              nativeButton={false}
+              render={<Link href="/menu">View Full Menu →</Link>}
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -9,7 +9,7 @@ export function FlavorSplitPicker({
   name,
   idPrefix,
 }: {
-  value: FlavorSplitValue;
+  value: FlavorSplitValue | "";
   onChange: (value: FlavorSplitValue) => void;
   name?: string;
   idPrefix: string;

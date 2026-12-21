@@ -1,13 +1,18 @@
 "use server";
 
 import { createClient } from "@/lib/supabase";
-import { sendInquiryNotification } from "@/lib/email";
 import {
-  DEFAULT_FLAVOR_SPLIT,
+  sendBuyerConfirmation,
+  sendInquiryNotification,
+} from "@/lib/email";
+import {
   cateringOptionLabel,
   flavorSplitSummary,
+  fulfillmentLabel,
   isFlavorSplitValue,
+  isFulfillmentValue,
 } from "@/lib/catering";
+import { isIsoDate, isPastBusinessDate } from "@/lib/datetime";
 import type { InquiryType } from "@/lib/types";
 
 export type InquiryFormState = {
@@ -53,22 +58,81 @@ export async function submitInquiry(
   const cateringOption = optionalText(formData, "catering_option");
   const quesoWarmer = optionalText(formData, "queso_warmer");
   const flavorSplitRaw = optionalText(formData, "flavor_split");
+  const fulfillmentRaw = optionalText(formData, "fulfillment");
+  const isCatering = inquiryType === "catering";
+
+  if (isCatering) {
+    if (!cateringOption) {
+      return { success: false, error: "Please choose a catering option." };
+    }
+    if (!eventDate || !isIsoDate(eventDate)) {
+      return { success: false, error: "Please choose an event date." };
+    }
+    if (isPastBusinessDate(eventDate)) {
+      return {
+        success: false,
+        error: "Please choose today or a future event date.",
+      };
+    }
+    if (!guestCount || Number.isNaN(guestCount) || guestCount < 1) {
+      return { success: false, error: "Please enter an estimated guest count." };
+    }
+    if (!eventLocation) {
+      return { success: false, error: "Please enter the event location." };
+    }
+    if (!eventStartTime) {
+      return {
+        success: false,
+        error:
+          cateringOption === "drop-off"
+            ? "Please enter a serve / delivery time."
+            : "Please enter an event start time.",
+      };
+    }
+    if (
+      (cateringOption === "trailer" || cateringOption === "unsure") &&
+      !eventEndTime
+    ) {
+      return { success: false, error: "Please enter an event end time." };
+    }
+    if (cateringOption === "drop-off" && !isFulfillmentValue(fulfillmentRaw)) {
+      return {
+        success: false,
+        error: "Please choose delivery or pickup for Drop-Off Boxes.",
+      };
+    }
+    if (cateringOption === "drop-off" && !isFlavorSplitValue(flavorSplitRaw)) {
+      return {
+        success: false,
+        error: "Please choose a flavor split for Drop-Off Boxes.",
+      };
+    }
+  }
+
   const flavorSplit =
-    cateringOption === "drop-off"
+    cateringOption === "drop-off" || cateringOption === "unsure"
       ? isFlavorSplitValue(flavorSplitRaw)
         ? flavorSplitRaw
-        : DEFAULT_FLAVOR_SPLIT
+        : null
       : null;
   const flavorSplitText = flavorSplitSummary(flavorSplit);
+  const fulfillment =
+    cateringOption === "drop-off" && isFulfillmentValue(fulfillmentRaw)
+      ? fulfillmentRaw
+      : null;
+  const fulfillmentText = fulfillmentLabel(fulfillment);
   const rawMessage = optionalText(formData, "message");
   const optionLabel = cateringOptionLabel(cateringOption);
   const detailLines = [
     optionLabel ? `Catering option: ${optionLabel}` : null,
     flavorSplitText ? `Flavor split: ${flavorSplitText}` : null,
+    fulfillmentText ? `Delivery / Pickup: ${fulfillmentText}` : null,
     quesoWarmer === "yes" ? "Electric queso warmer: Yes ($25 add-on)" : null,
     occasion ? `Occasion: ${occasion}` : null,
   ].filter((line): line is string => Boolean(line));
   const message = [...detailLines, rawMessage].filter(Boolean).join("\n\n") || null;
+  const storedEndTime =
+    cateringOption === "drop-off" ? null : eventEndTime;
 
   const supabase = createClient();
   const { error } = await supabase.from("inquiries").insert({
@@ -79,7 +143,7 @@ export async function submitInquiry(
     event_location: eventLocation,
     event_date: eventDate,
     event_start_time: eventStartTime,
-    event_end_time: eventEndTime,
+    event_end_time: storedEndTime,
     guest_count: guestCount && !Number.isNaN(guestCount) ? guestCount : null,
     message,
   });
@@ -91,7 +155,7 @@ export async function submitInquiry(
     };
   }
 
-  await sendInquiryNotification({
+  const notification = {
     inquiryType,
     name,
     email,
@@ -99,11 +163,24 @@ export async function submitInquiry(
     eventLocation,
     eventDate,
     eventStartTime,
-    eventEndTime,
+    eventEndTime: storedEndTime,
     guestCount: guestCount && !Number.isNaN(guestCount) ? guestCount : null,
     flavorSplit: flavorSplitText,
+    fulfillment: fulfillmentText,
+    cateringOption: optionLabel,
     message,
-  });
+  };
+
+  await sendInquiryNotification(notification);
+
+  try {
+    await sendBuyerConfirmation(notification);
+  } catch (confirmationError) {
+    console.error(
+      "Buyer confirmation email failed after the inquiry was saved:",
+      confirmationError,
+    );
+  }
 
   return { success: true };
 }

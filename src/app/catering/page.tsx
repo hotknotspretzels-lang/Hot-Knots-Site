@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CateringEstimate } from "@/components/catering-estimate";
 import { CateringInquiryForm } from "@/components/catering-inquiry-form";
 import { CateringOptionLink } from "@/components/catering-option-link";
+import { TAX_NOTE } from "@/lib/menu";
 
 export const metadata = {
   title: "Catering | Hot Knots Pretzels",
@@ -29,17 +31,17 @@ const FAQS = [
   {
     question: "What comes with Drop-Off Boxes?",
     answer:
-      "Warm Salted and Cinnamon Sugar pretzel knots with white queso dip and cream cheese icing. Delivery is $25, and free on orders $300+. A queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
+      "Each guest gets 1 pretzel. Warm Salted and Cinnamon Sugar pretzel knots come with white queso dip and cream cheese icing. Delivery is $25, and free on orders $300+. A queso warmer is an optional $25 add-on. If you need anything beyond that, note it in your inquiry.",
   },
   {
     question: "How is the food trailer different from drop-off?",
     answer:
-      "Drop-Off Boxes are the two catering knot flavors with white queso dip and cream cheese icing. The On-Site Food Trailer is a separate offering: the full menu of extra large soft pretzels, baked fresh on-site.",
+      "Drop-Off Boxes are the two catering knot flavors with white queso dip and cream cheese icing, at 1 pretzel per person. The On-Site Food Trailer is a separate offering: the full menu of extra large soft pretzels, baked fresh on-site, at $8–$9 per person depending on the pretzels chosen.",
   },
   {
     question: "What are the minimums?",
     answer:
-      "Drop-Off Boxes have a 30-person minimum ($180). The On-Site Food Trailer has a $300 minimum.",
+      "Drop-Off Boxes have a 30-person minimum ($180). The On-Site Food Trailer has a $300 minimum. Catering prices are before tax; tax is added on the final invoice.",
   },
 ];
 
@@ -62,6 +64,7 @@ export default function CateringPage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#212120]/80">
             Skip the cold sandwich trays. Fresh, warm soft pretzels delivered to
             your door or baked live from our trailer—starting at $6/person.
+            Prices are before tax.
           </p>
           <p className="mt-4 font-heading text-2xl font-bold tracking-[-0.015em] text-[#7e1e0e]">
             Hand Tied. Real Butter.
@@ -95,9 +98,14 @@ export default function CateringPage() {
                 $6 <span className="text-2xl">/ person</span>
               </p>
               <p className="mt-1 text-sm tracking-wide text-[#212120]/70">
-                30-person minimum ($180)
+                1 pretzel per person · 30-person minimum ($180)
               </p>
+              <p className="mt-1 text-sm text-[#212120]/65">{TAX_NOTE}</p>
               <dl className="mt-6 divide-y divide-[#212120]/15 border-y border-[#212120]/20">
+                <Spec
+                  label="Portion"
+                  value="1 pretzel per person, served as warm Salted and Cinnamon Sugar pretzel knots."
+                />
                 <Spec
                   label="Included"
                   value="Warm Salted & Cinnamon Sugar pretzel knots with white queso dip and cream cheese icing."
@@ -144,9 +152,26 @@ export default function CateringPage() {
                 $8–$9 <span className="text-2xl">/ person</span>
               </p>
               <p className="mt-1 text-sm tracking-wide text-[#212120]/70">
-                $300 minimum
+                $8–$9 per person depending on the pretzels chosen · $300 minimum
               </p>
+              <p className="mt-1 text-sm text-[#212120]/65">{TAX_NOTE}</p>
               <dl className="mt-6 divide-y divide-[#212120]/15 border-y border-[#212120]/20">
+                <Spec
+                  label="Pricing"
+                  value={
+                    <>
+                      Pricing is $8–$9 per person depending on the pretzels
+                      chosen from the full menu.{" "}
+                      <Link
+                        href="/menu"
+                        className="font-medium text-[#7e1e0e] underline decoration-[#7e1e0e]/30 underline-offset-4 hover:decoration-[#7e1e0e]"
+                      >
+                        See the $8 and $9 items
+                      </Link>
+                      .
+                    </>
+                  }
+                />
                 <Spec
                   label="Included"
                   value="Full menu of extra large soft pretzels baked fresh on-site."
@@ -177,13 +202,16 @@ export default function CateringPage() {
                   objectPosition="object-bottom"
                 />
               </div>
-              <div className="mt-6 md:mt-auto md:pt-6">
+              <div className="mt-6 flex flex-wrap gap-3 md:mt-auto md:pt-6">
                 <CateringOptionLink
                   option="trailer"
                   className={primaryButtonClass}
                 >
                   Select Food Trailer
                 </CateringOptionLink>
+                <Link href="/menu" className={secondaryButtonClass}>
+                  See the full menu
+                </Link>
               </div>
             </article>
           </div>
@@ -202,7 +230,7 @@ export default function CateringPage() {
             <HowStep
               step="02"
               title="Send your event details"
-              body="Share the date, location, and any notes. We will follow up to confirm availability and pricing."
+              body="Share the date, serve or event time, location, and any notes. We will follow up to confirm availability and pricing."
             />
             <HowStep
               step="03"
@@ -337,7 +365,13 @@ function FoodPlate({
   );
 }
 
-function Spec({ label, value }: { label: string; value: string }) {
+function Spec({
+  label,
+  value,
+}: {
+  label: string;
+  value: ReactNode;
+}) {
   return (
     <div className="grid gap-1 py-3 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-4">
       <dt className="text-[0.7rem] font-semibold tracking-[0.16em] text-[#7e1e0e] uppercase">

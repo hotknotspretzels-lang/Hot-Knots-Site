@@ -15,6 +15,33 @@ export const CATERING_OPTIONS = [
 
 export type CateringOptionValue = (typeof CATERING_OPTIONS)[number]["value"];
 
+export const FULFILLMENT_OPTIONS = [
+  {
+    value: "delivery",
+    label: "Delivery",
+    hint: "$25 delivery, free on orders $300+",
+  },
+  {
+    value: "pickup",
+    label: "Pickup",
+    hint: "Pick up the boxes yourself — no delivery fee",
+  },
+] as const;
+
+export type FulfillmentValue = (typeof FULFILLMENT_OPTIONS)[number]["value"];
+
+export function isFulfillmentValue(
+  value: string | null | undefined,
+): value is FulfillmentValue {
+  return FULFILLMENT_OPTIONS.some((option) => option.value === value);
+}
+
+export function fulfillmentLabel(value: string | null): string | null {
+  return (
+    FULFILLMENT_OPTIONS.find((option) => option.value === value)?.label ?? null
+  );
+}
+
 export const FLAVOR_SPLITS = [
   {
     value: "50-50",
