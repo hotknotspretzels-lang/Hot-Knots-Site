@@ -27,28 +27,18 @@ export function InstagramBanner() {
       rel="noopener noreferrer"
       className="group block border-b border-[#212120]/20 bg-[#7e1e0e] text-[#f6efe0] transition-colors hover:bg-[#6b190c] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#e7af4e]"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-8">
-        <div className="flex items-start gap-4 sm:items-center">
-          <span className="mt-0.5 flex size-12 shrink-0 items-center justify-center rounded-[3px] border border-[#e7af4e]/70 bg-[#6b190c] text-[#e7af4e] sm:mt-0 sm:size-14">
-            <InstagramGlyph className="size-7 sm:size-8" />
-          </span>
-          <div>
-            <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-[#e7af4e] uppercase">
-              Instagram
-            </p>
-            <p className="mt-1 font-heading text-2xl leading-tight font-extrabold tracking-[-0.015em] sm:text-3xl">
-              Follow us on Instagram
-              <span className="text-[#f6efe0]/55"> — </span>
-              <span className="text-[#e7af4e]">{INSTAGRAM_HANDLE}</span>
-            </p>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#f6efe0]/85 sm:text-base">
-              Daily trailer stops, fresh pretzel drops & Huntsville events
-            </p>
-          </div>
-        </div>
-        <span className="inline-flex w-full items-center justify-center rounded-[3px] bg-[#e7af4e] px-5 py-3 text-sm font-semibold text-[#212120] transition-colors group-hover:bg-[#f0c36a] sm:w-auto sm:shrink-0">
+      <div className="mx-auto flex max-w-5xl items-center gap-2.5 px-4 py-2 sm:gap-3 sm:py-2.5">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-[3px] border border-[#e7af4e]/70 bg-[#6b190c] text-[#e7af4e] sm:size-9">
+          <InstagramGlyph className="size-4 sm:size-5" />
+        </span>
+        <p className="min-w-0 flex-1 font-heading text-sm leading-tight font-bold tracking-[-0.015em] sm:text-lg">
+          Follow us on Instagram
+          <span className="text-[#f6efe0]/55"> — </span>
+          <span className="text-[#e7af4e]">{INSTAGRAM_HANDLE}</span>
+        </p>
+        <span className="inline-flex shrink-0 items-center justify-center rounded-[3px] bg-[#e7af4e] px-2.5 py-1.5 text-xs font-semibold text-[#212120] transition-colors group-hover:bg-[#f0c36a] sm:px-3.5 sm:py-1.5 sm:text-sm">
           Follow on Instagram
-          <span aria-hidden="true" className="ml-2">
+          <span aria-hidden="true" className="ml-1.5">
             →
           </span>
         </span>
