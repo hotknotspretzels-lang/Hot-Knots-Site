@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FoodPlate } from "@/components/food-plate";
+import { InstagramBanner } from "@/components/instagram-banner";
 import {
   primaryButtonClass,
   secondaryButtonClass,
@@ -16,6 +17,7 @@ export default function Home() {
 
   return (
     <div className="bg-[#f6efe0] text-[#212120]">
+      <InstagramBanner />
       <section className="border-b border-[#212120]/20">
         <div className="mx-auto grid max-w-5xl items-start gap-10 px-4 py-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:py-16">
           <div>
